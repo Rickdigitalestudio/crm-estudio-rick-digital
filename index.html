@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Estúdio Rick Digital — O Cérebro da Empresa</title>
+<meta name="description" content="CRM completo do Estúdio Rick Digital: funil de vendas, projetos, tarefas, financeiro, equipe de agentes, plantão 24h e reuniões. Versão pública de demonstração.">
+<meta name="theme-color" content="#0F1118">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0F1118;--bg2:#1A1D2B;--bg3:#24283B;--azul:#2563EB;--roxo:#8B5CF6;--ok:#10B981;--alerta:#F59E0B;--perigo:#EF4444;--txt:#F8FAFC;--mut:#94A3B8;--borda:#2E3350}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+a{color:#7FB0FF;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{background:var(--bg3);border:1px solid var(--borda);color:var(--txt);border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--azul)}
+label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(15,17,24,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--borda);padding:10px 14px}
+.toprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1440px;margin:0 auto}
+.logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(120deg,var(--azul),var(--roxo),#EC4899,var(--azul));background-size:300% 300%;animation:rgb 6s ease infinite;flex:none}
+@keyframes rgb{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.brand h1{font-size:17px;line-height:1.15}.brand p{font-size:12px;color:var(--mut)}
+.social{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--borda);color:var(--txt);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.sbtn:hover{border-color:var(--azul)}
+.sbtn svg{width:17px;height:17px;flex:none}
+.aviso{max-width:1440px;margin:8px auto 0;background:#3B2F10;border:1px solid var(--alerta);color:#FDE68A;border-radius:10px;padding:7px 12px;font-size:13px}
+.layout{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100vh - 110px)}
+.side{width:218px;flex:none;padding:16px 10px;border-right:1px solid var(--borda);position:sticky;top:104px;height:calc(100vh - 104px);overflow:auto}
+.side button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:none;color:var(--mut);padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:2px}
+.side button:hover{background:var(--bg2);color:var(--txt)}
+.side button.ativo{background:linear-gradient(90deg,var(--azul),var(--roxo));color:#fff}
+.badge{background:var(--perigo);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:auto;font-weight:800}
+.main{flex:1;padding:20px;min-width:0}
+.main h2{font-size:22px;margin-bottom:4px}.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:16px}
+.kpi b{font-size:27px;display:block}.kpi span{color:var(--mut);font-size:13px}
+.btn{background:linear-gradient(90deg,var(--azul),var(--roxo));border:none;color:#fff;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px}
+.btn.sec{background:var(--bg3);border:1px solid var(--borda);color:var(--txt)}
+.btn.ok{background:var(--ok)}.btn.perigo{background:var(--perigo)}.btn.peq{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--borda);vertical-align:top}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--bg3);border:1px solid var(--borda)}
+.tag.ok{color:#6EE7B7;border-color:var(--ok)}.tag.alerta{color:#FCD34D;border-color:var(--alerta)}.tag.perigo{color:#FCA5A5;border-color:var(--perigo)}.tag.azul{color:#93C5FD;border-color:var(--azul)}
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(215px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:10px;min-height:300px}
+.col h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.col.dragover{outline:2px dashed var(--azul)}
+.lcard{background:var(--bg3);border:1px solid var(--borda);border-radius:12px;padding:11px;margin-bottom:9px;cursor:grab}
+.lcard b{font-size:14px}.lcard p{font-size:12px;color:var(--mut);margin:3px 0}
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--bg3)}
+.avatar.grande{width:84px;height:84px}
+.pessoa{display:flex;gap:12px;align-items:flex-start}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.feed div{padding:9px 0;border-bottom:1px solid var(--borda);font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:18px}
+.modal-bg.aberto{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--borda);border-radius:18px;padding:20px;width:100%;max-width:640px;margin:auto}
+.modal h3{font-size:18px;margin-bottom:6px}
+.barra{background:var(--bg3);border-radius:8px;height:22px;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--roxo))}
+.reuniao-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.tile{background:var(--bg3);border:2px solid var(--borda);border-radius:14px;padding:12px;text-align:center}
+.tile.falando{border-color:var(--ok);box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.tile img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.ata{white-space:pre-wrap;background:var(--bg);border:1px solid var(--borda);border-radius:12px;padding:14px;font-size:14px;line-height:1.55;max-height:480px;overflow:auto}
+.toggle{display:inline-flex;align-items:center;gap:9px;font-weight:700}
+.switch{width:52px;height:28px;border-radius:999px;background:var(--bg3);border:1px solid var(--borda);position:relative;flex:none}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch.on{background:var(--ok)}.switch.on i{left:27px;background:#fff}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--ok);color:var(--txt);padding:11px 18px;border-radius:12px;z-index:120;display:none;font-weight:700;max-width:92vw;text-align:center}
+@media(max-width:820px){.layout{display:block}.side{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:auto;display:flex;overflow-x:auto;background:rgba(15,17,24,.97);border-right:none;border-top:1px solid var(--borda);padding:7px;z-index:60}.side button{width:auto;white-space:nowrap;padding:8px 11px}.main{padding:15px 13px 92px}.kanban{grid-template-columns:repeat(6,230px)}.brand p{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="toprow">
+<div class="logo">RD</div>
+<div class="brand"><h1>Estúdio Rick Digital</h1><p>CRM — O Cérebro da Empresa · Rick Lima, CEO</p></div>
+<nav class="social" aria-label="Contatos do Estúdio">
+<a class="sbtn" target="_blank" rel="noopener" href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick!%20Quero%20um%20or%C3%A7amento%20de%20site%20para%20minha%20empresa."><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp (11) 98942-6415</a>
+<a class="sbtn" target="_blank" rel="noopener" href="https://www.tiktok.com/@estdio.rick.digit"><svg viewBox="0 0 24 24" fill="#F8FAFC"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.8V3h3.1z"/></svg>TikTok</a>
+<a class="sbtn" target="_blank" rel="noopener" href="https://www.instagram.com/estudiorickdigital/"><svg viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#F472B6" stroke="none"/></svg>Instagram</a>
+<a class="sbtn" target="_blank" rel="noopener" href="https://github.com/Rickdigitalestudio"><svg viewBox="0 0 24 24" fill="#F8FAFC"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a class="sbtn" target="_blank" rel="noopener" href="https://rickdigitalestudio.github.io/profissional-rickdutra/"><svg viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>Portfólio</a>
+</nav></div>
+<div class="aviso">Versão pública de demonstração — seus dados ficam só neste navegador. Nada é enviado para servidor. Os leads exibidos são exemplos fictícios; apague ou edite à vontade.</div>
+</header>
+<div class="layout">
+<nav class="side" id="menu" aria-label="Módulos do CRM"></nav>
+<main class="main" id="app"></main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="agentes-data.js"></script>
+<script>
+"use strict";
+/* ============ EQUIPE (26 pessoas) ============ */
+const EQUIPE=[
+["rick-lima","Rick Lima","RL","CEO — Diretor Executivo","diretoria","Cérebro Central","","chefia","Visão geral, metas, aprovações e estratégia de crescimento","Todos os departamentos e alertas críticos","Aprova decisões, dá ordens, fecha negociações","—"],
+["tatiane-moraes","Tatiane Moraes","TM","CMO — Diretora de Marketing","diretoria","Marketing","rick-lima","chefia","Estratégia de conteúdo, redes sociais e aquisição","TikTok, Instagram, campanhas e calendário","Coordena o Cérebro de Marketing e distribui ordens de conteúdo","Publicar conteúdo e campanhas"],
+["felipe-nunes","Felipe Nunes","FN","COO — Diretor de Operações","diretoria","Operações","rick-lima","chefia","Processos, produtividade, projetos e qualidade de entrega","Projetos, prazos, suporte e performance","Coordena o Cérebro de Operações e prioriza entregas","Mudar prazos e escopo de clientes"],
+["mariana-costa","Mariana Costa","MC","Gerente de CRM","gerencia","Financeiro & Admin","rick-lima","chefia","Estratégia do CRM e resultados para a diretoria","Financeiro, relatórios e melhorias do sistema","Ordens financeiras e administrativas","Gastos e investimentos"],
+["juliana-almeida","Juliana Almeida","JA","Coordenadora de CRM","gerencia","Vendas & Relacionamento","rick-lima","chefia","Processos operacionais e relacionamento com clientes","Funil, retornos e atendimento","Ordens de vendas, triagem e retornos","Descontos e condições especiais"],
+["lucas-rocha","Lucas Rocha","LR","Analista de Dados & CRM","gerencia","Prospecção & Dados","rick-lima","chefia","Relatórios, métricas e insights dos dados","Prospecção, conversão e qualidade dos dados","Ordens de prospecção e análise","—"],
+["amanda-souza","Amanda Souza","AS","Especialista em TikTok","operacional","Marketing","tatiane-moraes","tarde","Criação, edição e viralização no TikTok","Tendências, vídeos e seguidores","Cria tarefas de vídeo e roteiros","Publicar vídeos"],
+["beatriz-santos","Beatriz Santos","BS","Especialista em Instagram","operacional","Marketing","tatiane-moraes","tarde","Conteúdo visual, Reels e engajamento","Reels, carrosséis e Stories","Planeja posts e métricas do Instagram","Publicar posts"],
+["camila-oliveira","Camila Oliveira","CO","Especialista em Relacionamento","operacional","Vendas & Relacionamento","juliana-almeida","tarde","Atendimento, follow-up e fidelização","Fila de WhatsApp e leads sem resposta","Rascunha respostas e registra interações","Enviar mensagens"],
+["daniela-costa","Daniela Costa","DC","Especialista em Prospecção","operacional","Prospecção & Dados","lucas-rocha","manha","Busca ativa de empresas sem site por região","Google Maps e novos comércios","Cria leads novos com origem mapa","—"],
+["eduarda-lima","Eduarda Lima","EL","Designer Criativa","operacional","Marketing","tatiane-moraes","tarde","Banners, identidade visual e peças publicitárias","Fila de design e capas","Cria tarefas e peças de design","Publicar peças finais"],
+["fernanda-rocha","Fernanda Rocha","FR","Redatora & Estrategista de Conteúdo","operacional","Marketing","tatiane-moraes","tarde","Roteiros, legendas e textos de venda","Ideias de posts e textos","Escreve roteiros e legendas","Publicar textos"],
+["gabriela-martins","Gabriela Martins","GM","Consultora de Vendas","operacional","Vendas & Relacionamento","juliana-almeida","manha","Propostas, negociação e fechamento","Leads quentes e em negociação","Gera orçamentos e propõe avanço de etapa","Dar desconto"],
+["helena-pereira","Helena Pereira","HP","Assistente de CRM","operacional","Vendas & Relacionamento","juliana-almeida","manha","Triagem e organização das fichas de leads","Leads novos e dados incompletos","Qualifica leads e atualiza fichas","—"],
+["isabela-fernandes","Isabela Fernandes","IF","Gestora de Retornos","operacional","Vendas & Relacionamento","juliana-almeida","manha","Prazos de retorno e retomada de contatos","Retornos vencidos e de hoje","Agenda e cobra retornos","Enviar mensagens"],
+["julia-carvalho","Júlia Carvalho","JC","Assistente Administrativa","operacional","Financeiro & Admin","mariana-costa","noite","Relatórios, agendamentos e atas","Agenda e documentos","Prepara atas e pautas de reunião","—"],
+["larissa-gomes","Larissa Gomes","LG","Analista de Conversão","operacional","Prospecção & Dados","lucas-rocha","noite","Taxa de fechamento e otimização do funil","Conversão por etapa e origem","Relatórios e recomendações","—"],
+["manuela-ribeiro","Manuela Ribeiro","MR","Estratégista de Conteúdo","operacional","Marketing","tatiane-moraes","tarde","Calendário editorial e temas que vendem","Temas e calendário de conteúdo","Planeja o calendário editorial","Publicar conteúdo"],
+["natalia-vieira","Natália Vieira","NV","Sucesso do Cliente","operacional","Vendas & Relacionamento","juliana-almeida","noite","Pós-entrega, satisfação e indicações","Clientes entregues e manutenção","Acompanha pós-venda e indicações","Enviar mensagens"],
+["otavio-nascimento","Otávio Nascimento","ON","Desenvolvedor Front-end","operacional","Operações","felipe-nunes","noite","Sites, landing pages e lojas virtuais","Projetos em desenvolvimento","Executa e atualiza projetos","Publicar sites"],
+["pedro-henrique","Pedro Henrique","PH","Suporte Técnico & Manutenção","operacional","Operações","felipe-nunes","noite","Correções, hospedagem e domínios","Chamados e manutenções","Resolve suporte e manutenção","—"],
+["rafael-silva","Rafael Silva","RS","Especialista em Performance","operacional","Operações","felipe-nunes","noite","SEO, velocidade e ranqueamento","SEO e performance dos sites","Otimiza sites e extras de SEO","—"],
+["samuel-mendes","Samuel Mendes","SM","Analista de Prospecção","operacional","Prospecção & Dados","lucas-rocha","manha","Filtragem de dados e validação de telefones","Listas de prospecção e telefones","Valida e filtra leads","—"],
+["thiago-costa","Thiago Costa","TC","Assistente Financeiro","operacional","Financeiro & Admin","mariana-costa","noite","Pagamentos, orçamentos e fluxo de caixa","Vencimentos e entradas 50/50","Registra financeiro e alerta atrasos","Confirmar pagamentos"],
+["vinicius-barros","Vinícius Barros","VB","Gestor de Projetos","operacional","Operações","felipe-nunes","noite","Cronogramas, entregas e alocação","Prazos e alocação da equipe","Organiza cronogramas e entregas","Mudar prazos"],
+["william-cardoso","William Cardoso","WC","Coordenador de Plantão","operacional","Plantão","felipe-nunes","plantao","Controle de agentes e monitoramento 24h","Todos os turnos, ordens e alertas","Distribui tarefas e abre as reuniões","—"]
+].map(a=>({slug:a[0],nome:a[1],iniciais:a[2],funcao:a[3],nivel:a[4],dept:a[5],chefe:a[6],turno:a[7],missao:a[8],monitora:a[9],acoes:a[10],aprovacao:a[11]}));
+const U={};EQUIPE.forEach(u=>U[u.slug]=u);
+const DEPTS=[["Marketing","tatiane-moraes"],["Vendas & Relacionamento","juliana-almeida"],["Prospecção & Dados","lucas-rocha"],["Operações","felipe-nunes"],["Financeiro & Admin","mariana-costa"],["Plantão","william-cardoso"]];
+const ETAPAS=["Novo","Qualificação","Quente","Negociação","Cliente","Arquivado"];
+const KEY="erd_crm_v1";
+/* ============ UTIL ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BRL=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const uid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function spParts(){const p=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",day:"2-digit",month:"2-digit",year:"numeric",hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return o}
+function spHora(){return parseInt(spParts().hour,10)%24}
+function hojeISO(){const p=spParts();return p.year+"-"+p.month+"-"+p.day}
+function addDias(iso,d){const t=new Date(iso+"T12:00:00");t.setDate(t.getDate()+d);return t.toISOString().slice(0,10)}
+function fmtData(iso){if(!iso)return"—";const d=String(iso).slice(0,10).split("-");return d.length===3?d[2]+"/"+d[1]+"/"+d[0]:iso}
+function fmtHora(ts){return new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}
+function diasEntre(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)}
+function foto(u,cls){const f=(typeof AGENTES_FOTOS!=="undefined"&&AGENTES_FOTOS[u.slug])||"";return f?`<img class="avatar ${cls||""}" src="${f}" alt="${esc(u.nome)}">`:`<span class="avatar ${cls||""}" style="display:inline-flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(120deg,#2563EB,#8B5CF6)">${u.iniciais}</span>`}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
+/* ============ ESTADO ============ */
+let DB=null, view="painel", leadAberto=null, cerebroAberto=null, reuniaoAtual=null, falaIdx=0, falaTimer=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+function load(){try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);if(DB&&DB.leads)return}}catch(e){} DB=seed();save()}
+function logAtiv(agente,tipo,texto,regraKey){DB.atividades.unshift({id:uid("at"),agente,tipo,texto,quando:Date.now(),regraKey:regraKey||""});if(DB.atividades.length>600)DB.atividades.length=600}
+function seed(){
+ const h=hojeISO();
+ const L=(id,nome,categoria,cidade,etapa,interesse,valor,resp,obs,criado,contato,retorno,temSite)=>({id,nome,telefone:"11 9xxx-xxxx",email:"",origem:"Google Maps",categoria,cidade,temSite:!!temSite,etapa,interesse,valor,responsavel:resp,obs,criadoEm:criado,ultimoContato:contato,proximoRetorno:retorno,exemplo:true});
+ const leads=[
+  L("ld1","Mercado BomPreço","Comércio","Rio Grande da Serra","Novo","Site Institucional",997,"daniela-costa","Sem site. Alvo de prospecção.",addDias(h,-1),addDias(h,-1),addDias(h,1)),
+  L("ld2","Padaria Pão Quente","Alimentação","Santo André","Novo","Site Institucional",997,"daniela-costa","Sem site. Alvo de prospecção.",addDias(h,-1),addDias(h,-1),addDias(h,1)),
+  L("ld3","Clínica Vida Sã","Saúde","São Paulo","Qualificação","Site Institucional",997,"helena-pereira","Quer saber prazo e valor.",addDias(h,-3),addDias(h,-1),h),
+  L("ld4","Studio Beleza Pura","Beleza","São Paulo","Qualificação","Fanpage + Landing",1194,"helena-pereira","Precisa de apresentação do portfólio.",addDias(h,-3),addDias(h,-2),addDias(h,-1)),
+  L("ld5","Auto Center São Paulo","Serviços","São Paulo","Quente","Site + Manutenção",1497,"gabriela-martins","Enviar proposta hoje.",addDias(h,-5),addDias(h,-3),h),
+  L("ld6","Escola Criança Feliz","Educação","Santo André","Quente","Landing Page",697,"gabriela-martins","Apresentar portfólio.",addDias(h,-4),addDias(h,-1),addDias(h,1)),
+  L("ld7","Construções Horizonte","Construção","São Paulo","Negociação","Site Institucional",2497,"gabriela-martins","Proposta enviada, aguardando resposta.",addDias(h,-7),addDias(h,-1),addDias(h,1)),
+  L("ld8","Loja Bella Moda","Varejo","São Paulo","Negociação","Loja Virtual + SEO",2794,"rick-lima","Cliente pediu desconto. Revisando valor.",addDias(h,-6),h,addDias(h,2)),
+  L("ld9","Pizzaria Sabor Italiano","Alimentação","São Paulo","Cliente","Site + Fanpage",1494,"otavio-nascimento","50% de entrada recebido. Entrega 15/12/2026.",addDias(h,-9),h,addDias(h,3),true),
+  L("ld10","Academia Corpo em Movimento","Saúde","Santo André","Cliente","Loja Virtual",2497,"otavio-nascimento","50% de entrada recebido. Entrega 20/12/2026.",addDias(h,-8),h,addDias(h,4),true),
+  L("ld11","Salão Estrela","Beleza","São Paulo","Arquivado","Fanpage",497,"helena-pereira","Sem resposta após 3 tentativas. Retornar em 90 dias.","2026-11-20","2026-12-01",addDias(h,80)),
+  L("ld12","Mercado Econômico","Comércio","Rio Grande da Serra","Arquivado","Site Institucional",997,"daniela-costa","Já tem site, não quer investir agora. Manter contato eventual.","2026-11-15","2026-11-28",addDias(h,60),true)];
+ const projetos=[
+  {id:"pj1",leadId:"ld9",nome:"Site + Fanpage — Pizzaria Sabor Italiano",tipo:"Site + Fanpage",valorTotal:1494,status:"Em Andamento",prazo:"2026-12-15",criadoEm:addDias(h,-4),responsavel:"otavio-nascimento",descricao:"Site institucional R$ 997 + Fanpage R$ 497.",exemplo:true},
+  {id:"pj2",leadId:"ld10",nome:"Loja Virtual — Academia Corpo em Movimento",tipo:"Loja Virtual",valorTotal:2497,status:"Em Andamento",prazo:"2026-12-20",criadoEm:addDias(h,-3),responsavel:"otavio-nascimento",descricao:"Loja virtual completa com catálogo e checkout.",exemplo:true}];
+ const financeiro=[
+  {id:"fn1",projetoId:"pj1",descricao:"Entrada 50% — Pizzaria Sabor Italiano",valor:747,tipo:"receita",status:"Recebido",vencimento:addDias(h,-4),pagamento:addDias(h,-4),metodo:"Pix",exemplo:true},
+  {id:"fn2",projetoId:"pj1",descricao:"Entrega 50% — Pizzaria Sabor Italiano",valor:747,tipo:"receita",status:"Pendente",vencimento:"2026-12-15",pagamento:"",metodo:"Pix",exemplo:true},
+  {id:"fn3",projetoId:"pj2",descricao:"Entrada 50% — Academia Corpo em Movimento",valor:1248.5,tipo:"receita",status:"Recebido",vencimento:addDias(h,-3),pagamento:addDias(h,-3),metodo:"Pix",exemplo:true},
+  {id:"fn4",projetoId:"pj2",descricao:"Entrega 50% — Academia Corpo em Movimento",valor:1248.5,tipo:"receita",status:"Pendente",vencimento:"2026-12-20",pagamento:"",metodo:"Pix",exemplo:true}];
+ const tarefas=[
+  {id:"tf1",titulo:"Enviar proposta ao Auto Center São Paulo",descricao:"Site + Manutenção R$ 1.497",responsavel:"gabriela-martins",projetoId:"",prioridade:"alta",status:"Pendente",prazo:h,exemplo:true},
+  {id:"tf2",titulo:"Apresentar portfólio à Escola Criança Feliz",descricao:"Landing Page R$ 697",responsavel:"gabriela-martins",projetoId:"",prioridade:"media",status:"Pendente",prazo:addDias(h,1),exemplo:true},
+  {id:"tf3",titulo:"Retornar Clínica Vida Sã com prazo e valor",descricao:"Site Institucional",responsavel:"helena-pereira",projetoId:"",prioridade:"alta",status:"Em Andamento",prazo:h,exemplo:true},
+  {id:"tf4",titulo:"Checklist de entrega da Pizzaria Sabor Italiano",descricao:"Revisar páginas e fanpage",responsavel:"otavio-nascimento",projetoId:"pj1",prioridade:"media",status:"Em Andamento",prazo:"2026-12-14",exemplo:true},
+  {id:"tf5",titulo:"Cronograma da Academia Corpo em Movimento",descricao:"Catálogo, checkout e testes",responsavel:"vinicius-barros",projetoId:"pj2",prioridade:"media",status:"Pendente",prazo:"2026-12-18",exemplo:true},
+  {id:"tf6",titulo:"Conferir entradas de 50% recebidas",descricao:"Pizzaria e Academia",responsavel:"thiago-costa",projetoId:"",prioridade:"baixa",status:"Pendente",prazo:h,exemplo:true}];
+ const ordens=[
+  {id:"od1",de:"tatiane-moraes",para:"amanda-souza",titulo:"Vídeos de hoje: 12h30 e 20h no TikTok",descricao:"Mesmos vídeos nos Reels. Aguardar aprovação do Rick para publicar.",prioridade:"alta",prazo:h,status:"Aguardando",criadaEm:Date.now()-3600e3,regraKey:"",exemplo:true},
+  {id:"od2",de:"felipe-nunes",para:"vinicius-barros",titulo:"Priorizar Academia Corpo em Movimento (prazo 20/12)",descricao:"Revisar cronograma e alocação.",prioridade:"alta",prazo:"2026-12-18",status:"Fazendo",criadaEm:Date.now()-5400e3,regraKey:"",exemplo:true},
+  {id:"od3",de:"william-cardoso",para:"julia-carvalho",titulo:"Pauta da reunião da manhã pronta",descricao:"Retornos, quentes, tarefas e conteúdo do dia.",prioridade:"media",prazo:h,status:"Fazendo",criadaEm:Date.now()-1800e3,regraKey:"",exemplo:true},
+  {id:"od4",de:"juliana-almeida",para:"isabela-fernandes",titulo:"Zerar retornos vencidos até o meio-dia",descricao:"Começar pelo Studio Beleza Pura.",prioridade:"urgente",prazo:h,status:"Aguardando",criadaEm:Date.now()-900e3,regraKey:"",exemplo:true}];
+ const db={version:1,leads,projetos,financeiro,tarefas,ordens,interacoes:[
+   {id:"in1",leadId:"ld5",usuario:"gabriela-martins",canal:"whatsapp",tipo:"enviada",mensagem:"Apresentei a proposta de Site + Manutenção. Aguardando retorno.",quando:Date.now()-2*864e5},
+   {id:"in2",leadId:"ld9",usuario:"otavio-nascimento",canal:"whatsapp",tipo:"observacao",mensagem:"Entrada de 50% confirmada. Projeto iniciado.",quando:Date.now()-4*864e5}],
+  atividades:[],reunioes:[],
+  config:{plantao:true,reuniaoManha:"09:00",reuniaoFim:"21:00",precos:{landing:697,fanpage:497,site:997,siteManutencao:1497,loja:2497,seo:297}}};
+ const agora=Date.now();
+ db.atividades=[
+  {id:uid("at"),agente:"william-cardoso",tipo:"sistema",texto:"Plantão iniciado. Turno atual escalado e ordens distribuídas.",quando:agora-3600e3,regraKey:""},
+  {id:uid("at"),agente:"tatiane-moraes",tipo:"ordem_dada",texto:"Tatiane mandou Amanda preparar os vídeos de hoje (12h30 e 20h).",quando:agora-3500e3,regraKey:""},
+  {id:uid("at"),agente:"thiago-costa",tipo:"financeiro",texto:"Thiago confirmou as entradas de 50% da Pizzaria e da Academia.",quando:agora-7200e3,regraKey:""}];
+ return db;
+}
+/* ============ MOTOR DE REGRAS DO PLANTÃO (honesto: só dados reais locais) ============ */
+function temRegra(k){return DB.ordens.some(o=>o.regraKey===k&&o.status!=="Concluída"&&o.status!=="Cancelada")||DB.atividades.some(a=>a.regraKey===k)}
+function novaOrdem(de,para,titulo,descricao,prioridade,prazo,regraKey){const o={id:uid("od"),de,para,titulo,descricao,prioridade,prazo,status:"Aguardando",criadaEm:Date.now(),regraKey:regraKey||""};DB.ordens.unshift(o);logAtiv(de,"ordem_dada",`${U[de].nome} mandou ${U[para].nome}: ${titulo}`,regraKey);return o}
+function runRules(){
+ if(!DB.config.plantao)return;
+ const h=hojeISO();let mudou=false;
+ DB.leads.forEach(l=>{
+  if(!l.responsavel&&l.etapa!=="Arquivado"){l.responsavel="helena-pereira";logAtiv("helena-pereira","triagem",`Helena assumiu a triagem do lead ${l.nome} (estava sem responsável).`,"tria:"+l.id+":"+h);mudou=true}
+  if(l.proximoRetorno&&l.proximoRetorno<h&&l.etapa!=="Cliente"&&l.etapa!=="Arquivado"){const k="retorno:"+l.id+":"+h;if(!temRegra(k)){novaOrdem("juliana-almeida","isabela-fernandes","Retornar "+l.nome,`Retorno venceu em ${fmtData(l.proximoRetorno)}. Etapa atual: ${l.etapa}.`,"alta",h,k);mudou=true}}
+  if(l.etapa==="Quente"&&l.ultimoContato&&diasEntre(l.ultimoContato,h)>=2){const k="quente:"+l.id+":"+h;if(!temRegra(k)){novaOrdem("juliana-almeida","gabriela-martins","Avançar lead quente: "+l.nome,`Parado há ${diasEntre(l.ultimoContato,h)} dias. Valor ${BRL(l.valor)}.`,"alta",h,k);mudou=true}}
+ });
+ DB.financeiro.forEach(f=>{
+  if(f.status==="Pendente"&&f.vencimento===h){const k="venc:"+f.id+":"+h;if(!temRegra(k)){novaOrdem("mariana-costa","thiago-costa","Vencimento hoje: "+f.descricao,`Valor ${BRL(f.valor)} (${f.tipo}). Confirmar e registrar.`,"media",h,k);mudou=true}}
+  if(f.status==="Pendente"&&f.vencimento<h){const k="vencatr:"+f.id+":"+h;if(!temRegra(k)){logAtiv("thiago-costa","financeiro",`Thiago alertou: ${f.descricao} venceu em ${fmtData(f.vencimento)} e segue pendente (${BRL(f.valor)}).`,k);mudou=true}}
+ });
+ DB.tarefas.forEach(t=>{
+  if(!t.responsavel&&t.status!=="Concluída"){t.responsavel="helena-pereira";logAtiv("william-cardoso","sistema",`William distribuiu a tarefa "${t.titulo}" para Helena Pereira (estava sem responsável).`,"dist:"+t.id);mudou=true}
+  if(t.status!=="Concluída"&&t.prazo&&t.prazo<h){const k="tfatr:"+t.id+":"+h;if(!temRegra(k)){logAtiv(t.responsavel||"william-cardoso","tarefa",`Tarefa atrasada: "${t.titulo}" (prazo ${fmtData(t.prazo)}), com ${U[t.responsavel]?U[t.responsavel].nome:"equipe"}.`,k);mudou=true}}
+ });
+ DB.ordens.forEach(o=>{if(o.status!=="Concluída"&&o.status!=="Cancelada"&&o.prazo&&o.prazo<h)o.status="Atrasada"});
+ if(mudou)save();
+}
+/* ============ CÁLCULOS ============ */
+const leadsAtivos=()=>DB.leads.filter(l=>l.etapa!=="Arquivado");
+const ordemAberta=o=>o.status!=="Concluída"&&o.status!=="Cancelada";
+const alertas=()=>{const h=hojeISO();const urg=DB.ordens.filter(o=>ordemAberta(o)&&o.prioridade==="urgente");const atr=DB.ordens.filter(o=>ordemAberta(o)&&o.prazo&&o.prazo<h);const tfAtr=DB.tarefas.filter(t=>t.status!=="Concluída"&&t.prazo&&t.prazo<h);return{urg,atr,tfAtr,total:urg.length+atr.length}};
+const nomeUser=s=>U[s]?U[s].nome:"—";
+function turnoAtual(){const hr=spHora();if(hr>=6&&hr<14)return"manha";if(hr>=14&&hr<22)return"tarde";return"noite"}
+const TURNO_NOME={manha:"Manhã 06h–14h",tarde:"Tarde 14h–22h",noite:"Noite 22h–06h"};
+function noTurno(u){const t=turnoAtual();if(u.turno==="plantao")return true;if(u.turno==="chefia")return spHora()>=6&&spHora()<22;return u.turno===t}
+function fazendoAgora(u){
+ const o=DB.ordens.find(x=>x.para===u.slug&&ordemAberta(x)&&(x.status==="Fazendo"||x.status==="Atrasada"))||DB.ordens.find(x=>x.para===u.slug&&ordemAberta(x));
+ if(o)return{titulo:o.titulo,desde:o.criadaEm,ordem:o};
+ const t=DB.tarefas.find(x=>x.responsavel===u.slug&&x.status==="Em Andamento")||DB.tarefas.find(x=>x.responsavel===u.slug&&x.status!=="Concluída");
+ if(t)return{titulo:t.titulo,desde:Date.now()-3600e3,tarefa:t};
+ return null;
+}
+function statusAgente(u){
+ if(!DB.config.plantao)return{rotulo:"Plantão desligado",cor:"#94A3B8"};
+ const f=fazendoAgora(u);
+ if(noTurno(u)&&f)return{rotulo:"Trabalhando agora",cor:"#10B981"};
+ if(noTurno(u))return{rotulo:"De plantão",cor:"#2563EB"};
+ return{rotulo:"Descanso",cor:"#64748B"};
+}
+function ultimaAtiv(slug){return DB.atividades.find(a=>a.agente===slug)}
+/* ============ MENU ============ */
+const VIEWS=[["painel","Painel do CEO"],["funil","Funil de Vendas"],["leads","Leads & Clientes"],["projetos","Projetos"],["tarefas","Tarefas & Retornos"],["financeiro","Financeiro"],["equipe","Equipe & Cérebros"],["plantao","Plantão ao Vivo"],["ordens","Ordens dos Chefes"],["reuniao","Sala de Reunião"],["orcamentos","Orçamentos"],["portfolio","Portfólio & Redes"],["relatorios","Relatórios"],["config","Configurações"]];
+function renderMenu(){const a=alertas();$("#menu").innerHTML=VIEWS.map(v=>`<button class="${view===v[0]?"ativo":""}" data-action="nav" data-v="${v[0]}">${v[1]}${(v[0]==="plantao"||v[0]==="ordens")&&a.total?`<span class="badge">${a.total}</span>`:""}</button>`).join("")}
+function go(v){view=v;leadAberto=null;cerebroAberto=null;render()}
+function render(){renderMenu();const fn={painel:vPainel,funil:vFunil,leads:vLeads,projetos:vProjetos,tarefas:vTarefas,financeiro:vFinanceiro,equipe:vEquipe,plantao:vPlantao,ordens:vOrdens,reuniao:vReuniao,orcamentos:vOrcamentos,portfolio:vPortfolio,relatorios:vRelatorios,config:vConfig}[view];$("#app").innerHTML=fn();window.scrollTo(0,0)}
+/* ============ PAINEL ============ */
+function vPainel(){
+ const h=hojeISO();const ativos=leadsAtivos();
+ const quentes=DB.leads.filter(l=>l.etapa==="Quente");const neg=DB.leads.filter(l=>l.etapa==="Negociação");
+ const negValor=neg.reduce((s,l)=>s+Number(l.valor||0),0);
+ const recebido=DB.financeiro.filter(f=>f.tipo==="receita"&&f.status==="Recebido").reduce((s,f)=>s+Number(f.valor),0);
+ const tfHoje=DB.tarefas.filter(t=>t.status!=="Concluída"&&t.prazo===h);const tfAtr=DB.tarefas.filter(t=>t.status!=="Concluída"&&t.prazo&&t.prazo<h);
+ const retVenc=ativos.filter(l=>l.proximoRetorno&&l.proximoRetorno<h&&l.etapa!=="Cliente");
+ const ordAbertas=DB.ordens.filter(ordemAberta);const a=alertas();
+ const proxRet=ativos.filter(l=>l.proximoRetorno&&l.proximoRetorno>=h).sort((x,y)=>x.proximoRetorno<y.proximoRetorno?-1:1).slice(0,6);
+ const trabalhando=EQUIPE.filter(u=>statusAgente(u).rotulo==="Trabalhando agora").length;
+ return `<h2>Painel do CEO</h2><p class="sub">Sala do Rick Lima · ${fmtData(h)} · Plantão ${DB.config.plantao?"<b style='color:#10B981'>ligado</b>":"desligado"} · turno ${TURNO_NOME[turnoAtual()]}</p>
+ <div class="grid g4">
+ <div class="card kpi"><b>${ativos.length}</b><span>Leads ativos</span></div>
+ <div class="card kpi"><b>${quentes.length}</b><span>Leads quentes</span></div>
+ <div class="card kpi"><b>${BRL(negValor)}</b><span>Em negociação (${neg.length})</span></div>
+ <div class="card kpi"><b>${BRL(recebido)}</b><span>Receita recebida</span></div>
+ <div class="card kpi"><b>${tfHoje.length} hoje · ${tfAtr.length} atrasadas</b><span>Tarefas</span></div>
+ <div class="card kpi"><b>${retVenc.length}</b><span>Retornos vencidos</span></div>
+ <div class="card kpi"><b>${ordAbertas.length} (${a.urg.length} urgentes)</b><span>Ordens abertas</span></div>
+ <div class="card kpi"><b>${trabalhando}</b><span>Funcionários trabalhando agora</span></div></div>
+ ${a.total?`<div class="card" style="margin-top:14px;border-color:var(--perigo)"><b style="color:#FCA5A5">Alertas do plantão: ${a.urg.length} ordem(ns) urgente(s), ${a.atr.length} atrasada(s), ${a.tfAtr.length} tarefa(s) atrasada(s).</b> <button class="btn peq" data-action="nav" data-v="ordens">Ver ordens</button></div>`:""}
+ <div class="grid g2" style="margin-top:14px">
+ <div class="card"><h3>Próximos retornos</h3>${proxRet.length?proxRet.map(l=>`<p style="padding:7px 0;border-bottom:1px solid var(--borda)"><b>${esc(l.nome)}</b> · ${fmtData(l.proximoRetorno)} · ${esc(nomeUser(l.responsavel))} <span class="tag azul">${esc(l.etapa)}</span></p>`).join(""):"<p class='sub'>Nenhum retorno agendado.</p>"}<button class="btn sec peq" data-action="nav" data-v="leads">Abrir leads</button></div>
+ <div class="card"><h3>Últimas atividades da equipe</h3><div class="feed">${DB.atividades.slice(0,6).map(x=>`<div><b>${fmtHora(x.quando)}</b> · ${esc(x.texto)}</div>`).join("")||"<p class='sub'>Sem atividades ainda.</p>"}</div><button class="btn sec peq" data-action="nav" data-v="plantao">Ver plantão ao vivo</button></div></div>
+ <div class="card" style="margin-top:14px"><h3>Ações rápidas</h3><div class="row" style="margin-top:10px"><button class="btn" data-action="novo-lead">Novo lead</button><button class="btn" data-action="dar-ordem">Dar ordem</button><button class="btn sec" data-action="nav" data-v="reuniao">Chamar reunião</button><button class="btn sec" data-action="nav" data-v="orcamentos">Gerar orçamento</button></div></div>`;
+}
+/* ============ FUNIL ============ */
+function vFunil(){
+ return `<h2>Funil de Vendas</h2><p class="sub">Arraste os cartões entre as etapas ou use as setas. Ao virar Cliente, o CRM oferece criar o projeto 50/50.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-action="novo-lead">Novo lead</button></div>
+ <div class="kanban">${ETAPAS.map(et=>{const ls=DB.leads.filter(l=>l.etapa===et);return `<div class="col" data-etapa="${et}"><h3>${et}<span class="tag">${ls.length}</span></h3>${ls.map(l=>`<div class="lcard" draggable="true" data-lead="${l.id}"><b>${esc(l.nome)}</b><p>${esc(l.categoria)} · ${esc(l.cidade||"")}</p><p>${esc(l.interesse)} · <b style="color:#F8FAFC">${BRL(l.valor)}</b></p><p>${esc(nomeUser(l.responsavel))}${l.proximoRetorno?" · retorno "+fmtData(l.proximoRetorno):""}</p><div class="row"><button class="btn sec peq" data-action="mover" data-id="${l.id}" data-d="-1" title="Voltar etapa">◀</button><button class="btn sec peq" data-action="abrir-lead" data-id="${l.id}">Ficha</button><button class="btn sec peq" data-action="mover" data-id="${l.id}" data-d="1" title="Avançar etapa">▶</button></div></div>`).join("")||"<p class='sub'>Vazio</p>"}</div>`}).join("")}</div>`;
+}
+function moverLead(id,etapaNova){
+ const l=DB.leads.find(x=>x.id===id);if(!l||l.etapa===etapaNova)return;
+ const antes=l.etapa;l.etapa=etapaNova;l.ultimoContato=hojeISO();
+ logAtiv(l.responsavel||"rick-lima","lead_movido",`${nomeUser(l.responsavel||"rick-lima")} moveu ${l.nome} de ${antes} para ${etapaNova}.`);
+ save();
+ if(etapaNova==="Cliente"&&!DB.projetos.some(p=>p.leadId===id)){
+  if(confirm(`${l.nome} virou Cliente! Criar o projeto agora com entrada de 50% e 50% na entrega?`)){
+   const p={id:uid("pj"),leadId:id,nome:(l.interesse||"Projeto")+" — "+l.nome,tipo:l.interesse||"Site Institucional",valorTotal:Number(l.valor||0),status:"Em Andamento",prazo:addDias(hojeISO(),15),criadoEm:hojeISO(),responsavel:"otavio-nascimento",descricao:"Projeto criado ao fechar o lead no funil."};
+   DB.projetos.unshift(p);gerarFinanceiroProjeto(p);logAtiv("otavio-nascimento","projeto",`Projeto criado para ${l.nome}: ${BRL(p.valorTotal)} (50% entrada + 50% entrega).`);save();
+  }
+ }
+ render();toast(l.nome+" → "+etapaNova);
+}
+function gerarFinanceiroProjeto(p){
+ DB.financeiro=DB.financeiro.filter(f=>f.projetoId!==p.id);
+ const metade=Math.round(Number(p.valorTotal)*50)/100;
+ DB.financeiro.unshift({id:uid("fn"),projetoId:p.id,descricao:"Entrega 50% — "+p.nome,valor:metade,tipo:"receita",status:"Pendente",vencimento:p.prazo,pagamento:"",metodo:"Pix"});
+ DB.financeiro.unshift({id:uid("fn"),projetoId:p.id,descricao:"Entrada 50% — "+p.nome,valor:metade,tipo:"receita",status:"Pendente",vencimento:hojeISO(),pagamento:"",metodo:"Pix"});
+}
+/* ============ LEADS ============ */
+let filtroLead={q:"",etapa:"",resp:""};
+function vLeads(){
+ let ls=DB.leads.filter(l=>(!filtroLead.q||l.nome.toLowerCase().includes(filtroLead.q.toLowerCase())||(l.categoria||"").toLowerCase().includes(filtroLead.q.toLowerCase()))&&(!filtroLead.etapa||l.etapa===filtroLead.etapa)&&(!filtroLead.resp||l.responsavel===filtroLead.resp));
+ return `<h2>Leads & Clientes</h2><p class="sub">${ls.length} registro(s) · telefones de exemplo estão mascarados</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-action="novo-lead">Novo lead</button>
+ <input style="max-width:260px" placeholder="Buscar empresa ou ramo..." value="${esc(filtroLead.q)}" data-filtro="q">
+ <select style="max-width:190px" data-filtro="etapa"><option value="">Todas as etapas</option>${ETAPAS.map(e=>`<option ${filtroLead.etapa===e?"selected":""}>${e}</option>`).join("")}</select>
+ <select style="max-width:220px" data-filtro="resp"><option value="">Todos os responsáveis</option>${EQUIPE.map(u=>`<option value="${u.slug}" ${filtroLead.resp===u.slug?"selected":""}>${esc(u.nome)}</option>`).join("")}</select></div>
+ <div class="card" style="overflow-x:auto"><table><tr><th>Empresa</th><th>Ramo</th><th>Interesse</th><th>Valor</th><th>Etapa</th><th>Responsável</th><th>Retorno</th><th></th></tr>
+ ${ls.map(l=>`<tr><td><b>${esc(l.nome)}</b>${l.exemplo?" <span class='tag'>exemplo</span>":""}<br><span style="color:var(--mut);font-size:12px">${esc(l.cidade||"")} · ${l.temSite?"tem site":"sem site"}</span></td><td>${esc(l.categoria)}</td><td>${esc(l.interesse)}</td><td>${BRL(l.valor)}</td><td><span class="tag ${l.etapa==="Cliente"?"ok":l.etapa==="Quente"?"alerta":"azul"}">${esc(l.etapa)}</span></td><td>${esc(nomeUser(l.responsavel))}</td><td>${fmtData(l.proximoRetorno)}</td><td><button class="btn sec peq" data-action="abrir-lead" data-id="${l.id}">Ficha</button></td></tr>`).join("")||"<tr><td colspan='8'>Nenhum lead encontrado.</td></tr>"}</table></div>
+ ${leadAberto?fichaLead(leadAberto):""}`;
+}
+function fichaLead(id){
+ const l=DB.leads.find(x=>x.id===id);if(!l)return"";
+ const ints=DB.interacoes.filter(i=>i.leadId===id);
+ const telLimpo=String(l.telefone||"").replace(/\D/g,"");
+ return `<div class="card" style="margin-top:14px;border-color:var(--azul)"><div class="row" style="justify-content:space-between"><h3>${esc(l.nome)}</h3><button class="btn sec peq" data-action="fechar-lead">Fechar</button></div>
+ <p class="sub">${esc(l.categoria)} · ${esc(l.cidade||"")} · origem ${esc(l.origem||"—")} · criado em ${fmtData(l.criadoEm)}</p>
+ <div class="grid g3"><div><b>Etapa:</b> ${esc(l.etapa)}<br><b>Interesse:</b> ${esc(l.interesse)}<br><b>Valor:</b> ${BRL(l.valor)}</div>
+ <div><b>Responsável:</b> ${esc(nomeUser(l.responsavel))}<br><b>Telefone:</b> ${esc(l.telefone||"—")}<br><b>E-mail:</b> ${esc(l.email||"—")}</div>
+ <div><b>Último contato:</b> ${fmtData(l.ultimoContato)}<br><b>Próximo retorno:</b> ${fmtData(l.proximoRetorno)}<br><b>Observações:</b> ${esc(l.obs||"—")}</div></div>
+ <div class="row" style="margin-top:12px"><button class="btn sec peq" data-action="editar-lead" data-id="${l.id}">Editar</button>
+ ${telLimpo.length>=10?`<a class="btn ok peq" target="_blank" rel="noopener" href="https://wa.me/55${telLimpo}?text=${encodeURIComponent("Olá! Aqui é do Estúdio Rick Digital. Posso te apresentar uma proposta de "+(l.interesse||"site")+"?")}">WhatsApp do lead</a>`:`<span class="tag alerta">Telefone de exemplo mascarado — edite a ficha para usar o número real</span>`}
+ <button class="btn sec peq" data-action="orcamento-lead" data-id="${l.id}">Gerar orçamento</button>
+ <button class="btn perigo peq" data-action="excluir-lead" data-id="${l.id}">Excluir</button></div>
+ <h4 style="margin-top:16px">Histórico de contatos</h4><div class="feed">${ints.map(i=>`<div><b>${fmtHora(i.quando)}</b> · ${esc(nomeUser(i.usuario))} · ${esc(i.canal)} (${esc(i.tipo)}): ${esc(i.mensagem)}</div>`).join("")||"<p class='sub'>Sem interações registradas.</p>"}</div>
+ <form id="formInteracao" data-lead="${l.id}"><div class="grid g3"><div><label>Canal</label><select name="canal"><option>whatsapp</option><option>ligação</option><option>email</option><option>presencial</option></select></div><div><label>Tipo</label><select name="tipo"><option>enviada</option><option>recebida</option><option>observação</option></select></div><div><label>Próximo retorno</label><input type="date" name="retorno"></div></div><label>Mensagem / observação</label><textarea name="mensagem" required rows="2"></textarea><button class="btn" style="margin-top:10px">Registrar interação</button></form></div>`;
+}
+/* ============ PROJETOS ============ */
+function vProjetos(){
+ return `<h2>Projetos</h2><p class="sub">Entrada de 50% + 50% na entrega, gerados automaticamente no financeiro.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-action="novo-projeto">Novo projeto</button></div>
+ <div class="grid g3">${DB.projetos.map(p=>{const l=DB.leads.find(x=>x.id===p.leadId);const fin=DB.financeiro.filter(f=>f.projetoId===p.id);const rec=fin.filter(f=>f.status==="Recebido").reduce((s,f)=>s+Number(f.valor),0);return `<div class="card"><b>${esc(p.nome)}</b><p class="sub">${esc(p.tipo)} · cliente ${esc(l?l.nome:"—")}</p><p>Valor: <b>${BRL(p.valorTotal)}</b> · recebido ${BRL(rec)}</p><p>Prazo: ${fmtData(p.prazo)} · ${esc(nomeUser(p.responsavel))}</p><p style="margin:7px 0"><span class="tag ${p.status==="Concluído"?"ok":p.status==="Cancelado"?"perigo":"azul"}">${esc(p.status)}</span></p><p style="font-size:13px;color:var(--mut)">${esc(p.descricao||"")}</p><div class="row" style="margin-top:10px"><button class="btn sec peq" data-action="editar-projeto" data-id="${p.id}">Editar</button><button class="btn perigo peq" data-action="excluir-projeto" data-id="${p.id}">Excluir</button></div></div>`}).join("")||"<div class='card'>Nenhum projeto. Feche um lead no funil para criar o primeiro.</div>"}</div>`;
+}
+/* ============ TAREFAS ============ */
+function vTarefas(){
+ const h=hojeISO();const ordem={urgente:0,alta:1,media:2,baixa:3};
+ const ts=[...DB.tarefas].sort((a,b)=>(ordem[a.prioridade]-ordem[b.prioridade])||String(a.prazo).localeCompare(String(b.prazo)));
+ return `<h2>Tarefas & Retornos</h2><p class="sub">Atrasadas em vermelho. A Isabela cobra os retornos vencidos pelo motor do plantão.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-action="nova-tarefa">Nova tarefa</button></div>
+ <div class="card" style="overflow-x:auto"><table><tr><th>Tarefa</th><th>Responsável</th><th>Prioridade</th><th>Prazo</th><th>Status</th><th></th></tr>
+ ${ts.map(t=>{const atr=t.status!=="Concluída"&&t.prazo&&t.prazo<h;return `<tr><td><b>${esc(t.titulo)}</b><br><span style="color:var(--mut);font-size:12px">${esc(t.descricao||"")}</span></td><td>${esc(nomeUser(t.responsavel))}</td><td><span class="tag ${t.prioridade==="urgente"?"perigo":t.prioridade==="alta"?"alerta":""}">${esc(t.prioridade)}</span></td><td>${fmtData(t.prazo)}${atr?" <span class='tag perigo'>atrasada</span>":""}</td><td>${esc(t.status)}</td><td><div class="row">${t.status!=="Concluída"?`<button class="btn ok peq" data-action="concluir-tarefa" data-id="${t.id}">Concluir</button>`:""}<button class="btn sec peq" data-action="editar-tarefa" data-id="${t.id}">Editar</button><button class="btn perigo peq" data-action="excluir-tarefa" data-id="${t.id}">Excluir</button></div></td></tr>`}).join("")||"<tr><td colspan='6'>Sem tarefas.</td></tr>"}</table></div>`;
+}
+/* ============ FINANCEIRO ============ */
+function vFinanceiro(){
+ const h=hojeISO();
+ const tot=(tipo,st)=>DB.financeiro.filter(f=>f.tipo===tipo&&(!st||f.status===st)).reduce((s,f)=>s+Number(f.valor),0);
+ const atr=DB.financeiro.filter(f=>f.status==="Pendente"&&f.vencimento<h);
+ return `<h2>Financeiro</h2><p class="sub">Receitas, despesas e vencimentos — o Thiago alerta os atrasos.</p>
+ <div class="grid g4"><div class="card kpi"><b>${BRL(tot("receita","Recebido"))}</b><span>Recebido</span></div><div class="card kpi"><b>${BRL(tot("receita","Pendente"))}</b><span>A receber</span></div><div class="card kpi"><b>${BRL(tot("despesa","Pago"))}</b><span>Despesas pagas</span></div><div class="card kpi"><b>${atr.length}</b><span>Vencimentos atrasados</span></div></div>
+ <div class="row" style="margin:14px 0"><button class="btn" data-action="novo-financeiro">Novo lançamento</button></div>
+ <div class="card" style="overflow-x:auto"><table><tr><th>Descrição</th><th>Tipo</th><th>Valor</th><th>Vencimento</th><th>Status</th><th>Método</th><th></th></tr>
+ ${DB.financeiro.map(f=>{const a=f.status==="Pendente"&&f.vencimento<h;return `<tr><td><b>${esc(f.descricao)}</b></td><td>${esc(f.tipo)}</td><td>${BRL(f.valor)}</td><td>${fmtData(f.vencimento)}${a?" <span class='tag perigo'>atrasado</span>":""}</td><td><span class="tag ${f.status==="Recebido"||f.status==="Pago"?"ok":"alerta"}">${esc(f.status)}</span></td><td>${esc(f.metodo||"—")}</td><td><div class="row">${f.status==="Pendente"?`<button class="btn ok peq" data-action="baixar-financeiro" data-id="${f.id}">${f.tipo==="receita"?"Receber":"Pagar"}</button>`:""}<button class="btn sec peq" data-action="editar-financeiro" data-id="${f.id}">Editar</button><button class="btn perigo peq" data-action="excluir-financeiro" data-id="${f.id}">Excluir</button></div></td></tr>`}).join("")||"<tr><td colspan='7'>Sem lançamentos.</td></tr>"}</table></div>`;
+}
+/* ============ EQUIPE & CÉREBROS ============ */
+function vEquipe(){
+ if(cerebroAberto)return vCerebro(cerebroAberto);
+ const grupo=(titulo,lista)=>`<h3 style="margin:18px 0 10px">${titulo}</h3><div class="grid g3">${lista.map(u=>{const st=statusAgente(u);const f=fazendoAgora(u);return `<div class="card"><div class="pessoa">${foto(u)}<div><b>${esc(u.nome)}</b><br><span style="color:var(--mut);font-size:13px">${esc(u.funcao)}</span><br><span class="dot" style="background:${st.cor}"></span> <span style="font-size:12px">${st.rotulo}</span></div></div><p style="font-size:13px;margin-top:9px"><b>Departamento:</b> ${esc(u.dept)}${u.chefe?" · chefe "+esc(nomeUser(u.chefe)):""}</p><p style="font-size:13px;color:var(--mut)">${f?"Fazendo agora: "+esc(f.titulo):"Aguardando próxima tarefa"}</p><button class="btn sec peq" style="margin-top:9px" data-action="cerebro" data-id="${u.slug}">Abrir cérebro</button> <button class="btn peq" data-action="dar-ordem" data-para="${u.slug}">Dar ordem</button></div>`}).join("")}</div>`;
+ return `<h2>Equipe & Cérebros</h2><p class="sub">26 pessoas: CEO, diretoria, gerência e os 20 agentes. Cada um tem um cérebro que trabalha no CRM.</p>
+ ${grupo("Cérebro Central & Diretoria",EQUIPE.filter(u=>u.nivel==="diretoria"))}
+ ${grupo("Gerência",EQUIPE.filter(u=>u.nivel==="gerencia"))}
+ ${grupo("Equipe Operacional — 20 agentes",EQUIPE.filter(u=>u.nivel==="operacional"))}`;
+}
+function vCerebro(slug){
+ const u=U[slug];if(!u)return vEquipe();
+ const tarefas=DB.tarefas.filter(t=>t.responsavel===slug);const ordens=DB.ordens.filter(o=>o.para===slug);const ats=DB.atividades.filter(a=>a.agente===slug).slice(0,10);const st=statusAgente(u);const f=fazendoAgora(u);
+ return `<button class="btn sec peq" data-action="nav" data-v="equipe">← Voltar à equipe</button>
+ <div class="card" style="margin-top:12px"><div class="pessoa">${foto(u,"grande")}<div><h2 style="margin:0">${esc(u.nome)}</h2><p class="sub" style="margin:2px 0">${esc(u.funcao)} · ${esc(u.dept)}${u.chefe?" · chefe "+esc(nomeUser(u.chefe)):""}</p><span class="dot" style="background:${st.cor}"></span> ${st.rotulo} · turno ${u.turno==="plantao"?"Plantão 24h":u.turno==="chefia"?"Chefia":TURNO_NOME[u.turno]||u.turno}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div><h4>Missão</h4><p>${esc(u.missao)}</p><h4 style="margin-top:10px">Monitora</h4><p>${esc(u.monitora)}</p></div>
+ <div><h4>Ações que executa no CRM</h4><p>${esc(u.acoes)}</p><h4 style="margin-top:10px">Só com aprovação do Rick</h4><p>${esc(u.aprovacao)}</p></div></div>
+ <p style="margin-top:12px"><b>Fazendo agora:</b> ${f?esc(f.titulo):"aguardando próxima tarefa"}</p>
+ <button class="btn" style="margin-top:8px" data-action="dar-ordem" data-para="${slug}">Dar ordem para ${esc(u.nome.split(" ")[0])}</button></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Ordens recebidas</h3>${ordens.map(o=>`<p style="padding:7px 0;border-bottom:1px solid var(--borda)"><b>${esc(o.titulo)}</b><br><span style="color:var(--mut);font-size:12px">de ${esc(nomeUser(o.de))} · prazo ${fmtData(o.prazo)} · ${esc(o.status)}</span></p>`).join("")||"<p class='sub'>Nenhuma ordem.</p>"}</div>
+ <div class="card"><h3>Tarefas</h3>${tarefas.map(t=>`<p style="padding:7px 0;border-bottom:1px solid var(--borda)"><b>${esc(t.titulo)}</b> · ${esc(t.status)} · prazo ${fmtData(t.prazo)}</p>`).join("")||"<p class='sub'>Nenhuma tarefa.</p>"}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Últimas atividades</h3><div class="feed">${ats.map(a=>`<div><b>${fmtHora(a.quando)}</b> · ${esc(a.texto)}</div>`).join("")||"<p class='sub'>Sem atividades registradas ainda.</p>"}</div></div>`;
+}
+/* ============ PLANTÃO AO VIVO ============ */
+function vPlantao(){
+ const a=alertas();const t=turnoAtual();
+ const trabalhando=EQUIPE.filter(u=>statusAgente(u).rotulo==="Trabalhando agora").length;
+ const ordenados=[...EQUIPE].sort((x,y)=>{const w=s=>s==="Trabalhando agora"?0:s==="De plantão"?1:2;return w(statusAgente(x).rotulo)-w(statusAgente(y).rotulo)});
+ return `<h2>Plantão ao Vivo</h2><p class="sub">O que cada funcionário está fazendo agora e o que os chefes mandaram — atualizado a cada 10 segundos, direto dos dados reais deste CRM.</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><span class="toggle"><button class="switch ${DB.config.plantao?"on":""}" data-action="toggle-plantao" aria-label="Ligar ou desligar o plantão"><i></i></button> Plantão ${DB.config.plantao?"<b style='color:#10B981'>ligado</b>":"desligado"}</span>
+ <span><b id="relogio" style="font-size:20px">--:--:--</b> <span style="color:var(--mut)">· turno ${TURNO_NOME[t]} · São Paulo</span></span></div>
+ <div class="grid g4" style="margin-top:14px"><div class="kpi"><b>${trabalhando}</b><span>Trabalhando agora</span></div><div class="kpi"><b>${DB.ordens.filter(ordemAberta).length}</b><span>Ordens abertas</span></div><div class="kpi"><b>${a.urg.length}</b><span>Ordens urgentes</span></div><div class="kpi"><b>${a.atr.length+a.tfAtr.length}</b><span>Itens atrasados</span></div></div>
+ ${DB.config.plantao?"":"<p style='margin-top:10px;color:#FCD34D'>Plantão desligado: o motor de regras está pausado e os status ficam congelados. Ligue para retomar.</p>"}</div>
+ <h3 style="margin:18px 0 10px">Funcionários agora</h3>
+ <div class="grid g3">${ordenados.map(u=>{const st=statusAgente(u);const f=fazendoAgora(u);const ult=ultimaAtiv(u.slug);return `<div class="card"><div class="pessoa">${foto(u)}<div><b>${esc(u.nome)}</b><br><span style="color:var(--mut);font-size:13px">${esc(u.funcao)}</span><br><span class="dot" style="background:${st.cor}"></span> <span style="font-size:12px">${st.rotulo}</span></div></div>
+ <p style="font-size:13px;margin-top:9px"><b>Fazendo agora:</b> ${f?esc(f.titulo):"aguardando próxima tarefa"}</p>
+ <p style="font-size:12px;color:var(--mut)">${ult?"Última atividade "+fmtHora(ult.quando)+": "+esc(ult.texto):"Sem atividade registrada ainda"}</p>
+ <div class="row" style="margin-top:8px"><button class="btn sec peq" data-action="cerebro" data-id="${u.slug}">Cérebro</button><button class="btn peq" data-action="dar-ordem" data-para="${u.slug}">Dar ordem</button></div></div>`}).join("")}</div>
+ <div class="card" style="margin-top:14px"><h3>Linha do tempo ao vivo</h3><div class="feed">${DB.atividades.slice(0,20).map(x=>`<div><b>${fmtHora(x.quando)}</b> · ${esc(x.texto)}</div>`).join("")||"<p class='sub'>Sem atividades ainda. Crie um lead, dê uma ordem ou mova o funil para ver o feed andar.</p>"}</div></div>`;
+}
+/* ============ ORDENS DOS CHEFES ============ */
+function vOrdens(){
+ const a=alertas();
+ const porChefe={};DB.ordens.forEach(o=>{(porChefe[o.de]=porChefe[o.de]||[]).push(o)});
+ const ordemCard=o=>`<div style="padding:10px 0;border-bottom:1px solid var(--borda)"><b>${esc(nomeUser(o.de))} → ${esc(nomeUser(o.para))}</b> <span class="tag ${o.prioridade==="urgente"?"perigo":o.prioridade==="alta"?"alerta":""}">${esc(o.prioridade)}</span> <span class="tag ${o.status==="Concluída"?"ok":o.status==="Atrasada"?"perigo":"azul"}">${esc(o.status)}</span><br>${esc(o.titulo)}<br><span style="color:var(--mut);font-size:12px">${esc(o.descricao||"")} · prazo ${fmtData(o.prazo)}</span><div class="row" style="margin-top:6px">${ordemAberta(o)?`<button class="btn ok peq" data-action="concluir-ordem" data-id="${o.id}">Concluir</button><button class="btn sec peq" data-action="iniciar-ordem" data-id="${o.id}">Fazendo</button>`:""}<button class="btn sec peq" data-action="editar-ordem" data-id="${o.id}">Editar</button><button class="btn perigo peq" data-action="excluir-ordem" data-id="${o.id}">Excluir</button></div></div>`;
+ return `<h2>Ordens dos Chefes</h2><p class="sub">Quem mandou, quem executa, prazo e status — por departamento. ${a.total?`<b style="color:#FCA5A5">${a.urg.length} urgente(s), ${a.atr.length} atrasada(s).</b>`:"Nenhum alerta agora."}</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-action="dar-ordem">Dar ordem (Rick)</button></div>
+ ${DEPTS.map(d=>{const chefe=d[1];const lista=porChefe[chefe]||[];const membros=EQUIPE.filter(u=>u.dept===d[0]&&u.slug!==chefe);return `<div class="card" style="margin-bottom:14px"><div class="pessoa">${foto(U[chefe])}<div><b>${esc(d[0])}</b> — chefe ${esc(nomeUser(chefe))}<br><span style="color:var(--mut);font-size:13px">Equipe: ${membros.map(m=>esc(m.nome.split(" ")[0])).join(", ")||"—"}</span></div></div>${lista.map(ordemCard).join("")||"<p class='sub' style='margin-top:8px'>Nenhuma ordem deste chefe ainda.</p>"}</div>`}).join("")}
+ ${porChefe["rick-lima"]?`<div class="card"><div class="pessoa">${foto(U["rick-lima"])}<div><b>Cérebro Central</b> — ordens diretas do Rick</div></div>${porChefe["rick-lima"].map(ordemCard).join("")}</div>`:""}`;
+}
+/* ============ SALA DE REUNIÃO ============ */
+function falasReuniao(tipo){
+ const h=hojeISO();const falas=[];
+ const retHoje=leadsAtivos().filter(l=>l.proximoRetorno===h);const retVenc=leadsAtivos().filter(l=>l.proximoRetorno&&l.proximoRetorno<h&&l.etapa!=="Cliente");
+ const quentes=DB.leads.filter(l=>l.etapa==="Quente");const neg=DB.leads.filter(l=>l.etapa==="Negociação");
+ const tfHoje=DB.tarefas.filter(t=>t.status!=="Concluída"&&t.prazo===h);const tfConc=DB.tarefas.filter(t=>t.status==="Concluída");
+ const finHoje=DB.financeiro.filter(f=>f.vencimento===h);const recebido=DB.financeiro.filter(f=>f.tipo==="receita"&&f.status==="Recebido").reduce((s,f)=>s+Number(f.valor),0);
+ const ordAbertas=DB.ordens.filter(ordemAberta);const ordConc=DB.ordens.filter(o=>o.status==="Concluída");
+ const atsHoje=DB.atividades.filter(a=>new Date(a.quando).toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"})===h);
+ if(tipo==="manha"){
+  falas.push(["william-cardoso",`Bom dia, Rick. Plantão da manhã escalado: Daniela, Samuel, Helena, Isabela e Gabriela. ${ordAbertas.length} ordem(ns) aberta(s) no total.`]);
+  falas.push(["isabela-fernandes",`Retornos: ${retHoje.length} para hoje e ${retVenc.length} vencido(s). ${retVenc.length?"Começo pelos vencidos: "+retVenc.map(l=>l.nome).join(", ")+".":"Nenhum retorno vencido."}`]);
+  falas.push(["gabriela-martins",`Vendas: ${quentes.length} lead(s) quente(s) e ${neg.length} em negociação somando ${BRL(neg.reduce((s,l)=>s+Number(l.valor||0),0))}. ${quentes.length?"Prioridade: "+quentes.map(l=>l.nome).join(", ")+".":""}`]);
+  falas.push(["vinicius-barros",`Projetos e tarefas: ${tfHoje.length} tarefa(s) com prazo hoje. Projetos ativos: ${DB.projetos.filter(p=>p.status==="Em Andamento").map(p=>p.nome+" ("+fmtData(p.prazo)+")").join("; ")||"nenhum"}.`]);
+  falas.push(["thiago-costa",`Financeiro do dia: ${finHoje.length} vencimento(s) hoje. Recebido até agora: ${BRL(recebido)}.`]);
+  falas.push(["tatiane-moraes",`Conteúdo de hoje: vídeos às 12h30 e 20h no TikTok e Reels, Stories 8h30 e 18h30. Tudo aguarda sua aprovação antes de publicar.`]);
+  falas.push(["rick-lima",`Decisões de hoje ficam comigo: aprovar os posts, revisar descontos em negociação e destravar o que estiver atrasado.`]);
+ }else{
+  falas.push(["william-cardoso",`Fechando o dia, Rick. ${atsHoje.length} atividade(s) registrada(s) hoje no plantão.`]);
+  falas.push(["gabriela-martins",`Funil: ${quentes.length} quente(s), ${neg.length} em negociação (${BRL(neg.reduce((s,l)=>s+Number(l.valor||0),0))}), ${DB.leads.filter(l=>l.etapa==="Cliente").length} cliente(s) no total.`]);
+  falas.push(["isabela-fernandes",`Retornos: ${retVenc.length} vencido(s) para amanhã priorizar${retVenc.length?": "+retVenc.map(l=>l.nome).join(", "):""}.`]);
+  falas.push(["vinicius-barros",`Tarefas concluídas no total: ${tfConc.length}. Ordens: ${ordConc.length} concluída(s), ${ordAbertas.length} aberta(s).`]);
+  falas.push(["thiago-costa",`Financeiro: ${BRL(recebido)} recebido. A receber: ${BRL(DB.financeiro.filter(f=>f.tipo==="receita"&&f.status==="Pendente").reduce((s,f)=>s+Number(f.valor),0))}.`]);
+  falas.push(["larissa-gomes",`Conversão: ${DB.leads.length?Math.round(DB.leads.filter(l=>l.etapa==="Cliente").length/DB.leads.length*100):0}% dos leads viraram cliente. Detalhes em Relatórios.`]);
+  falas.push(["rick-lima",`Precisa de mim: aprovar pendências, decidir descontos e confirmar as prioridades de amanhã.`]);
+ }
+ return falas;
+}
+function gerarReuniao(tipo){
+ const falas=falasReuniao(tipo);const h=hojeISO();
+ const titulo=tipo==="manha"?"Reunião da manhã":"Reunião de fim de dia";
+ const ata=`${titulo} — Estúdio Rick Digital · ${fmtData(h)}\n\n`+falas.map(f=>`${U[f[0]].nome} (${U[f[0]].funcao}): ${f[1]}`).join("\n\n")+`\n\nOrdens dos chefes abertas: ${DB.ordens.filter(ordemAberta).length}. Alertas: ${alertas().urg.length} urgente(s), ${alertas().atr.length} atrasada(s).\nAta gerada dos dados reais deste CRM.`;
+ const r={id:uid("re"),tipo,titulo,data:h,quando:Date.now(),ata};DB.reunioes.unshift(r);logAtiv("julia-carvalho","reuniao",`Júlia registrou a ata: ${titulo} de ${fmtData(h)}.`);save();
+ reuniaoAtual={tipo,falas,ata};falaIdx=0;render();
+ clearInterval(falaTimer);falaTimer=setInterval(()=>{falaIdx=(falaIdx+1)%falas.length;const el=$("#tiles");if(el)el.innerHTML=tilesHTML(falas)},3500);
+}
+function tilesHTML(falas){return falas.map((f,i)=>{const u=U[f[0]];return `<div class="tile ${i===falaIdx?"falando":""}">${foto(u)}<div><b>${esc(u.nome)}</b><br><span style="color:var(--mut);font-size:12px">${esc(u.funcao)}</span>${i===falaIdx?`<p style="font-size:13px;margin-top:7px">${esc(f[1])}</p>`:""}</div></div>`}).join("")}
+function vReuniao(){
+ return `<h2>Sala de Reunião</h2><p class="sub">Reunião da manhã às ${esc(DB.config.reuniaoManha)} e de fim de dia às ${esc(DB.config.reuniaoFim)} — ou chame agora. A ata nasce dos dados reais do CRM.</p>
+ <div class="row" style="margin-bottom:14px"><button class="btn" data-action="reuniao" data-t="manha">Reunião da manhã</button><button class="btn" data-action="reuniao" data-t="fim">Reunião de fim de dia</button></div>
+ ${reuniaoAtual?`<div class="reuniao-grid" id="tiles">${tilesHTML(reuniaoAtual.falas)}</div><div class="card" style="margin-top:14px"><h3>Ata</h3><div class="ata">${esc(reuniaoAtual.ata)}</div><button class="btn" style="margin-top:10px" data-action="copiar-ata">Copiar ata para WhatsApp</button></div>`:`<div class="reuniao-grid">${EQUIPE.slice(0,12).map(u=>`<div class="tile">${foto(u)}<div><b>${esc(u.nome)}</b><br><span style="color:var(--mut);font-size:12px">${esc(u.funcao)}</span></div></div>`).join("")}</div><p class="sub" style="margin-top:10px">Escolha uma reunião acima para começar. Quem estiver falando fica destacado.</p>`}
+ <div class="card" style="margin-top:14px"><h3>Histórico de atas</h3>${DB.reunioes.map(r=>`<p style="padding:8px 0;border-bottom:1px solid var(--borda)"><b>${esc(r.titulo)}</b> · ${fmtData(r.data)} · ${fmtHora(r.quando)} <button class="btn sec peq" data-action="ver-ata" data-id="${r.id}">Ver ata</button></p>`).join("")||"<p class='sub'>Nenhuma ata ainda.</p>"}</div>`;
+}
+/* ============ ORÇAMENTOS ============ */
+const SERVICOS=[["landing","Landing Page"],["fanpage","Fanpage"],["site","Site Institucional"],["siteManutencao","Site + Manutenção"],["loja","Loja Virtual"],["seo","SEO (extra)"]];
+let orc={servico:"site",seo:false,leadId:""};
+function vOrcamentos(){
+ const p=DB.config.precos;const base=Number(p[orc.servico]||0);const extra=orc.seo&&orc.servico!=="seo"?Number(p.seo||0):0;const total=base+extra;const metade=Math.round(total*50)/100;
+ const nomeServ=(SERVICOS.find(s=>s[0]===orc.servico)||[])[1];
+ const lead=DB.leads.find(l=>l.id===orc.leadId);
+ const msg=`Olá${lead?" "+lead.nome:""}! Aqui é o Rick, do Estúdio Rick Digital. Orçamento: ${nomeServ}${extra?" + SEO":""} por ${BRL(total)} — entrada de ${BRL(metade)} (50%) e ${BRL(metade)} na entrega. Portfólio: https://rickdigitalestudio.github.io/profissional-rickdutra/`;
+ const tel=lead?String(lead.telefone||"").replace(/\D/g,""):"";
+ const wa=tel.length>=10?"https://wa.me/55"+tel+"?text="+encodeURIComponent(msg):"https://wa.me/5511989426415?text="+encodeURIComponent(msg);
+ return `<h2>Orçamentos</h2><p class="sub">Tabela de preços editável em Configurações. Entrada de 50% + 50% na entrega.</p>
+ <div class="grid g2"><div class="card"><h3>Tabela de preços</h3><table>${SERVICOS.map(s=>`<tr><td>${s[1]}</td><td><b>${BRL(p[s[0]])}</b></td></tr>`).join("")}</table></div>
+ <div class="card"><h3>Gerador de orçamento</h3>
+ <label>Serviço</label><select id="orcServico">${SERVICOS.map(s=>`<option value="${s[0]}" ${orc.servico===s[0]?"selected":""}>${s[1]} — ${BRL(p[s[0]])}</option>`).join("")}</select>
+ <label>Lead (opcional)</label><select id="orcLead"><option value="">Sem lead / WhatsApp do Rick</option>${DB.leads.map(l=>`<option value="${l.id}" ${orc.leadId===l.id?"selected":""}>${esc(l.nome)}</option>`).join("")}</select>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="orcSeo" style="width:auto" ${orc.seo?"checked":""}> Adicionar SEO (${BRL(p.seo)})</label>
+ <p style="font-size:19px;margin-top:12px">Total: <b>${BRL(total)}</b></p><p>Entrada (50%): <b>${BRL(metade)}</b> · Na entrega (50%): <b>${BRL(metade)}</b></p>
+ <div class="row" style="margin-top:12px"><a class="btn ok" target="_blank" rel="noopener" href="${wa}">Enviar no WhatsApp</a><button class="btn sec" data-action="copiar-orcamento" data-msg="${esc(msg)}">Copiar texto</button>${lead?`<button class="btn" data-action="aplicar-orcamento" data-id="${lead.id}" data-total="${total}">Aplicar ao lead</button>`:""}</div></div></div>`;
+}
+/* ============ PORTFÓLIO ============ */
+function vPortfolio(){
+ const repos=[["profissional-rickdutra","Portfólio profissional do Rick"],["barbearia-gui-leiros","Site Barbearia Gui Leiros"],["pousada-do-adao","Landing Pousada e Restaurante do Adão"],["cha-casa-nova-3d","Convite 3D Chá de Casa Nova"],["rick-store-os","Sistema de loja Shopee + TikTok"],["atendente-whatsapp-ia","Atendente WhatsApp com IA"],["nepofit-performance","Site NepoFit Performance"],["vila-ema-living","Vila Ema Living"]];
+ return `<h2>Portfólio & Redes</h2><p class="sub">Trabalhos reais do GitHub do Rick e os canais oficiais do Estúdio.</p>
+ <div class="grid g3">${repos.map(r=>`<div class="card"><b>${esc(r[1])}</b><p class="sub">${esc(r[0])}</p><div class="row"><a class="btn sec peq" target="_blank" rel="noopener" href="https://github.com/Rickdigitalestudio/${r[0]}">Ver no GitHub</a><a class="btn peq" target="_blank" rel="noopener" href="https://rickdigitalestudio.github.io/${r[0]}/">Abrir site</a></div></div>`).join("")}</div>
+ <div class="card" style="margin-top:14px"><h3>Canais oficiais</h3><div class="row" style="margin-top:10px"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/5511989426415">WhatsApp (11) 98942-6415</a><a class="btn sec" target="_blank" rel="noopener" href="https://www.tiktok.com/@estdio.rick.digit">TikTok @estdio.rick.digit</a><a class="btn sec" target="_blank" rel="noopener" href="https://www.instagram.com/estudiorickdigital/">Instagram @estudiorickdigital</a><a class="btn sec" target="_blank" rel="noopener" href="https://github.com/Rickdigitalestudio">GitHub</a><a class="btn sec" target="_blank" rel="noopener" href="https://rickdigitalestudio.github.io/profissional-rickdutra/">Portfólio</a></div></div>`;
+}
+/* ============ RELATÓRIOS ============ */
+function barra(rotulo,valor,max){return `<div style="margin:9px 0"><div class="row" style="justify-content:space-between"><span>${esc(rotulo)}</span><b>${valor}</b></div><div class="barra"><i style="width:${max?Math.round(valor/max*100):0}%"></i></div></div>`}
+function vRelatorios(){
+ const porEtapa=ETAPAS.map(e=>[e,DB.leads.filter(l=>l.etapa===e).length]);const maxE=Math.max(1,...porEtapa.map(x=>x[1]));
+ const origens={};DB.leads.forEach(l=>origens[l.origem||"Outro"]=(origens[l.origem||"Outro"]||0)+1);
+ const resp={};DB.leads.forEach(l=>resp[l.responsavel]=(resp[l.responsavel]||0)+1);
+ const conv=DB.leads.length?Math.round(DB.leads.filter(l=>l.etapa==="Cliente").length/DB.leads.length*100):0;
+ const rec=DB.financeiro.filter(f=>f.tipo==="receita"&&f.status==="Recebido").reduce((s,f)=>s+Number(f.valor),0);
+ const pend=DB.financeiro.filter(f=>f.tipo==="receita"&&f.status==="Pendente").reduce((s,f)=>s+Number(f.valor),0);
+ return `<h2>Relatórios</h2><p class="sub">Calculados dos dados reais deste CRM, pela Larissa e pelo Lucas.</p>
+ <div class="grid g4"><div class="card kpi"><b>${conv}%</b><span>Conversão lead → cliente</span></div><div class="card kpi"><b>${BRL(rec)}</b><span>Receita recebida</span></div><div class="card kpi"><b>${BRL(pend)}</b><span>A receber</span></div><div class="card kpi"><b>${DB.tarefas.filter(t=>t.status!=="Concluída"&&t.prazo&&t.prazo<hojeISO()).length}</b><span>Tarefas atrasadas</span></div></div>
+ <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Leads por etapa</h3>${porEtapa.map(x=>barra(x[0],x[1],maxE)).join("")}</div>
+ <div class="card"><h3>Leads por origem</h3>${Object.entries(origens).map(x=>barra(x[0],x[1],Math.max(1,...Object.values(origens)))).join("")||"<p class='sub'>Sem dados.</p>"}</div>
+ <div class="card"><h3>Leads por responsável</h3>${Object.entries(resp).sort((a,b)=>b[1]-a[1]).map(x=>barra(nomeUser(x[0]),x[1],Math.max(1,...Object.values(resp)))).join("")||"<p class='sub'>Sem dados.</p>"}</div></div>`;
+}
+/* ============ CONFIGURAÇÕES ============ */
+function vConfig(){
+ const c=DB.config;
+ return `<h2>Configurações</h2><p class="sub">Tudo fica salvo neste navegador (localStorage). Faça backup em JSON quando quiser.</p>
+ <div class="grid g2"><div class="card"><h3>Plantão e reuniões</h3>
+ <p class="toggle" style="margin-top:10px"><button class="switch ${c.plantao?"on":""}" data-action="toggle-plantao"><i></i></button> Plantão 24h ${c.plantao?"ligado":"desligado"}</p>
+ <label>Reunião da manhã</label><input type="time" id="cfgManha" value="${esc(c.reuniaoManha)}">
+ <label>Reunião de fim de dia</label><input type="time" id="cfgFim" value="${esc(c.reuniaoFim)}">
+ <button class="btn" style="margin-top:12px" data-action="salvar-config">Salvar horários</button></div>
+ <div class="card"><h3>Tabela de preços (R$)</h3>${SERVICOS.map(s=>`<label>${s[1]}</label><input type="number" min="0" step="1" id="preco_${s[0]}" value="${Number(c.precos[s[0]]||0)}">`).join("")}<button class="btn" style="margin-top:12px" data-action="salvar-precos">Salvar preços</button></div></div>
+ <div class="card" style="margin-top:14px"><h3>Dados deste navegador</h3><div class="row" style="margin-top:10px">
+ <button class="btn sec" data-action="exportar">Exportar JSON (backup)</button>
+ <label class="btn sec" style="margin:0">Importar JSON<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
+ <button class="btn sec" data-action="limpar-exemplos">Limpar dados de exemplo</button>
+ <button class="btn sec" data-action="restaurar-exemplos">Restaurar exemplos</button>
+ <button class="btn perigo" data-action="apagar-tudo">Apagar tudo deste navegador</button></div>
+ <p class="sub" style="margin-top:10px">Versão pública de demonstração do CRM Estúdio Rick Digital. A operação real roda na versão privada. Contato: WhatsApp (11) 98942-6415.</p></div>`;
+}
+/* ============ MODAIS E FORMULÁRIOS ============ */
+function abrirModal(html){$("#modalBox").innerHTML=html;$("#modalBg").classList.add("aberto")}
+function fecharModal(){$("#modalBg").classList.remove("aberto");$("#modalBox").innerHTML=""}
+const opcoesUser=sel=>EQUIPE.map(u=>`<option value="${u.slug}" ${sel===u.slug?"selected":""}>${esc(u.nome)} — ${esc(u.funcao)}</option>`).join("");
+function formLead(l){
+ l=l||{nome:"",telefone:"",email:"",origem:"Google Maps",categoria:"",cidade:"",temSite:false,etapa:"Novo",interesse:"Site Institucional",valor:997,responsavel:"helena-pereira",obs:"",proximoRetorno:addDias(hojeISO(),1)};
+ abrirModal(`<h3>${l.id?"Editar lead":"Novo lead"}</h3><form id="fLead" data-id="${l.id||""}">
+ <label>Empresa / nome *</label><input name="nome" required value="${esc(l.nome)}">
+ <div class="grid g2"><div><label>Telefone (com DDD)</label><input name="telefone" value="${esc(l.telefone)}" placeholder="11 9xxxx-xxxx"></div><div><label>E-mail</label><input name="email" type="email" value="${esc(l.email)}"></div></div>
+ <div class="grid g2"><div><label>Ramo</label><input name="categoria" value="${esc(l.categoria)}"></div><div><label>Cidade</label><input name="cidade" value="${esc(l.cidade||"")}"></div></div>
+ <div class="grid g2"><div><label>Origem</label><select name="origem">${["Google Maps","Indicação","Rede social","Site","Outro"].map(o=>`<option ${l.origem===o?"selected":""}>${o}</option>`).join("")}</select></div><div><label>Tem site?</label><select name="temSite"><option value="0" ${!l.temSite?"selected":""}>Não</option><option value="1" ${l.temSite?"selected":""}>Sim</option></select></div></div>
+ <div class="grid g2"><div><label>Etapa</label><select name="etapa">${ETAPAS.map(e=>`<option ${l.etapa===e?"selected":""}>${e}</option>`).join("")}</select></div><div><label>Interesse</label><input name="interesse" value="${esc(l.interesse)}"></div></div>
+ <div class="grid g2"><div><label>Valor da proposta (R$)</label><input name="valor" type="number" min="0" step="0.01" value="${Number(l.valor||0)}"></div><div><label>Próximo retorno</label><input name="proximoRetorno" type="date" value="${esc(l.proximoRetorno||"")}"></div></div>
+ <label>Responsável</label><select name="responsavel">${opcoesUser(l.responsavel)}</select>
+ <label>Observações</label><textarea name="obs" rows="2">${esc(l.obs||"")}</textarea>
+ <div class="row" style="margin-top:14px"><button class="btn">Salvar lead</button><button type="button" class="btn sec" data-action="fechar-modal">Cancelar</button></div></form>`);
+}
+function formProjeto(p){
+ p=p||{nome:"",leadId:(DB.leads[0]||{}).id||"",tipo:"Site Institucional",valorTotal:997,status:"Em Andamento",prazo:addDias(hojeISO(),15),responsavel:"otavio-nascimento",descricao:""};
+ abrirModal(`<h3>${p.id?"Editar projeto":"Novo projeto"}</h3><form id="fProjeto" data-id="${p.id||""}">
+ <label>Nome do projeto *</label><input name="nome" required value="${esc(p.nome)}">
+ <label>Cliente (lead)</label><select name="leadId">${DB.leads.map(l=>`<option value="${l.id}" ${p.leadId===l.id?"selected":""}>${esc(l.nome)}</option>`).join("")}</select>
+ <div class="grid g2"><div><label>Tipo de serviço</label><input name="tipo" value="${esc(p.tipo)}"></div><div><label>Valor total (R$)</label><input name="valorTotal" type="number" min="0" step="0.01" value="${Number(p.valorTotal||0)}"></div></div>
+ <div class="grid g2"><div><label>Status</label><select name="status">${["Em Andamento","Aguardando Pagamento","Concluído","Cancelado"].map(s=>`<option ${p.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Prazo de entrega</label><input name="prazo" type="date" value="${esc(p.prazo||"")}"></div></div>
+ <label>Responsável</label><select name="responsavel">${opcoesUser(p.responsavel)}</select>
+ <label>Descrição</label><textarea name="descricao" rows="2">${esc(p.descricao||"")}</textarea>
+ <p class="sub" style="margin-top:8px">Ao salvar, o financeiro é (re)gerado com entrada de 50% e 50% na entrega, preservando valores já recebidos quando o total não muda.</p>
+ <div class="row" style="margin-top:12px"><button class="btn">Salvar projeto</button><button type="button" class="btn sec" data-action="fechar-modal">Cancelar</button></div></form>`);
+}
+function formTarefa(t){
+ t=t||{titulo:"",descricao:"",responsavel:"helena-pereira",prioridade:"media",status:"Pendente",prazo:hojeISO()};
+ abrirModal(`<h3>${t.id?"Editar tarefa":"Nova tarefa"}</h3><form id="fTarefa" data-id="${t.id||""}">
+ <label>Título *</label><input name="titulo" required value="${esc(t.titulo)}"><label>Descrição</label><textarea name="descricao" rows="2">${esc(t.descricao||"")}</textarea>
+ <label>Responsável</label><select name="responsavel">${opcoesUser(t.responsavel)}</select>
+ <div class="grid g3"><div><label>Prioridade</label><select name="prioridade">${["baixa","media","alta","urgente"].map(p=>`<option ${t.prioridade===p?"selected":""}>${p}</option>`).join("")}</select></div><div><label>Status</label><select name="status">${["Pendente","Em Andamento","Concluída"].map(s=>`<option ${t.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Prazo</label><input name="prazo" type="date" value="${esc(t.prazo||"")}"></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn">Salvar tarefa</button><button type="button" class="btn sec" data-action="fechar-modal">Cancelar</button></div></form>`);
+}
+function formFinanceiro(f){
+ f=f||{descricao:"",valor:0,tipo:"receita",status:"Pendente",vencimento:hojeISO(),metodo:"Pix",projetoId:""};
+ abrirModal(`<h3>${f.id?"Editar lançamento":"Novo lançamento"}</h3><form id="fFinanceiro" data-id="${f.id||""}">
+ <label>Descrição *</label><input name="descricao" required value="${esc(f.descricao)}">
+ <div class="grid g2"><div><label>Valor (R$)</label><input name="valor" type="number" min="0" step="0.01" value="${Number(f.valor||0)}"></div><div><label>Tipo</label><select name="tipo"><option ${f.tipo==="receita"?"selected":""}>receita</option><option ${f.tipo==="despesa"?"selected":""}>despesa</option></select></div></div>
+ <div class="grid g3"><div><label>Status</label><select name="status">${["Pendente","Recebido","Pago"].map(s=>`<option ${f.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Vencimento</label><input name="vencimento" type="date" value="${esc(f.vencimento||"")}"></div><div><label>Método</label><select name="metodo">${["Pix","Cartão","Boleto","Transferência"].map(m=>`<option ${f.metodo===m?"selected":""}>${m}</option>`).join("")}</select></div></div>
+ <label>Projeto (opcional)</label><select name="projetoId"><option value="">Sem projeto</option>${DB.projetos.map(p=>`<option value="${p.id}" ${f.projetoId===p.id?"selected":""}>${esc(p.nome)}</option>`).join("")}</select>
+ <div class="row" style="margin-top:14px"><button class="btn">Salvar</button><button type="button" class="btn sec" data-action="fechar-modal">Cancelar</button></div></form>`);
+}
+function formOrdem(o,paraPre){
+ o=o||{de:"rick-lima",para:paraPre||"gabriela-martins",titulo:"",descricao:"",prioridade:"media",prazo:hojeISO(),status:"Aguardando"};
+ const chefes=EQUIPE.filter(u=>u.nivel!=="operacional"||u.slug==="william-cardoso");
+ abrirModal(`<h3>${o.id?"Editar ordem":"Dar ordem"}</h3><form id="fOrdem" data-id="${o.id||""}">
+ <div class="grid g2"><div><label>Quem manda</label><select name="de">${chefes.map(u=>`<option value="${u.slug}" ${o.de===u.slug?"selected":""}>${esc(u.nome)} — ${esc(u.funcao)}</option>`).join("")}</select></div><div><label>Quem executa</label><select name="para">${opcoesUser(o.para)}</select></div></div>
+ <label>O que fazer *</label><input name="titulo" required value="${esc(o.titulo)}"><label>Detalhes</label><textarea name="descricao" rows="2">${esc(o.descricao||"")}</textarea>
+ <div class="grid g3"><div><label>Prioridade</label><select name="prioridade">${["baixa","media","alta","urgente"].map(p=>`<option ${o.prioridade===p?"selected":""}>${p}</option>`).join("")}</select></div><div><label>Prazo</label><input name="prazo" type="date" value="${esc(o.prazo||"")}"></div><div><label>Status</label><select name="status">${["Aguardando","Fazendo","Concluída","Cancelada"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn">Salvar ordem</button><button type="button" class="btn sec" data-action="fechar-modal">Cancelar</button></div></form>`);
+}
+/* ============ AÇÕES ============ */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action,id=b.dataset.id;
+ if(a==="nav")go(b.dataset.v);
+ else if(a==="fechar-modal")fecharModal();
+ else if(a==="novo-lead")formLead();
+ else if(a==="editar-lead")formLead(DB.leads.find(l=>l.id===id));
+ else if(a==="abrir-lead"){leadAberto=id;view="leads";render();setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),50)}
+ else if(a==="fechar-lead"){leadAberto=null;render()}
+ else if(a==="excluir-lead"){if(confirm("Excluir este lead e suas interações?")){DB.leads=DB.leads.filter(l=>l.id!==id);DB.interacoes=DB.interacoes.filter(i=>i.leadId!==id);leadAberto=null;save();render();toast("Lead excluído")}}
+ else if(a==="mover"){const l=DB.leads.find(x=>x.id===id);const i=ETAPAS.indexOf(l.etapa)+Number(b.dataset.d);if(i>=0&&i<ETAPAS.length)moverLead(id,ETAPAS[i])}
+ else if(a==="orcamento-lead"){orc.leadId=id;const l=DB.leads.find(x=>x.id===id);const map={"Landing Page":"landing","Fanpage":"fanpage","Site Institucional":"site","Site + Manutenção":"siteManutencao","Loja Virtual":"loja"};orc.servico=map[l.interesse]||"site";go("orcamentos")}
+ else if(a==="novo-projeto")formProjeto();
+ else if(a==="editar-projeto")formProjeto(DB.projetos.find(p=>p.id===id));
+ else if(a==="excluir-projeto"){if(confirm("Excluir o projeto e seus lançamentos financeiros?")){DB.projetos=DB.projetos.filter(p=>p.id!==id);DB.financeiro=DB.financeiro.filter(f=>f.projetoId!==id);save();render();toast("Projeto excluído")}}
+ else if(a==="nova-tarefa")formTarefa();
+ else if(a==="editar-tarefa")formTarefa(DB.tarefas.find(t=>t.id===id));
+ else if(a==="concluir-tarefa"){const t=DB.tarefas.find(x=>x.id===id);t.status="Concluída";logAtiv(t.responsavel,"tarefa",`${nomeUser(t.responsavel)} concluiu a tarefa "${t.titulo}".`);save();render();toast("Tarefa concluída")}
+ else if(a==="excluir-tarefa"){if(confirm("Excluir esta tarefa?")){DB.tarefas=DB.tarefas.filter(t=>t.id!==id);save();render()}}
+ else if(a==="novo-financeiro")formFinanceiro();
+ else if(a==="editar-financeiro")formFinanceiro(DB.financeiro.find(f=>f.id===id));
+ else if(a==="baixar-financeiro"){const f=DB.financeiro.find(x=>x.id===id);f.status=f.tipo==="receita"?"Recebido":"Pago";f.pagamento=hojeISO();logAtiv("thiago-costa","financeiro",`Thiago registrou ${f.status==="Recebido"?"o recebimento":"o pagamento"} de ${BRL(f.valor)}: ${f.descricao}.`);save();render();toast("Lançamento baixado")}
+ else if(a==="excluir-financeiro"){if(confirm("Excluir este lançamento?")){DB.financeiro=DB.financeiro.filter(f=>f.id!==id);save();render()}}
+ else if(a==="cerebro"){cerebroAberto=id;view="equipe";render()}
+ else if(a==="toggle-plantao"){DB.config.plantao=!DB.config.plantao;logAtiv("william-cardoso","sistema",DB.config.plantao?"William ligou o plantão 24h.":"William desligou o plantão 24h.");save();runRules();render();toast(DB.config.plantao?"Plantão ligado":"Plantão desligado")}
+ else if(a==="dar-ordem")formOrdem(null,b.dataset.para);
+ else if(a==="editar-ordem")formOrdem(DB.ordens.find(o=>o.id===id));
+ else if(a==="iniciar-ordem"){const o=DB.ordens.find(x=>x.id===id);o.status="Fazendo";logAtiv(o.para,"ordem_iniciada",`${nomeUser(o.para)} começou: ${o.titulo}`);save();render()}
+ else if(a==="concluir-ordem"){const o=DB.ordens.find(x=>x.id===id);o.status="Concluída";o.concluidaEm=Date.now();logAtiv(o.para,"ordem_concluida",`${nomeUser(o.para)} concluiu a ordem de ${nomeUser(o.de)}: ${o.titulo}`);save();render();toast("Ordem concluída")}
+ else if(a==="excluir-ordem"){if(confirm("Excluir esta ordem?")){DB.ordens=DB.ordens.filter(o=>o.id!==id);save();render()}}
+ else if(a==="reuniao")gerarReuniao(b.dataset.t);
+ else if(a==="ver-ata"){const r=DB.reunioes.find(x=>x.id===id);abrirModal(`<h3>${esc(r.titulo)} · ${fmtData(r.data)}</h3><div class="ata">${esc(r.ata)}</div><div class="row" style="margin-top:12px"><button class="btn" data-action="copiar-texto" data-txt="${esc(r.ata)}">Copiar ata</button><button class="btn sec" data-action="fechar-modal">Fechar</button></div>`)}
+ else if(a==="copiar-ata"){copiar(reuniaoAtual?reuniaoAtual.ata:"")}
+ else if(a==="copiar-texto")copiar(b.dataset.txt);
+ else if(a==="copiar-orcamento")copiar(b.dataset.msg);
+ else if(a==="aplicar-orcamento"){const l=DB.leads.find(x=>x.id===id);l.valor=Number(b.dataset.total);l.ultimoContato=hojeISO();DB.interacoes.unshift({id:uid("in"),leadId:id,usuario:"gabriela-martins",canal:"whatsapp",tipo:"enviada",mensagem:"Orçamento gerado: "+BRL(l.valor)+" (50% entrada + 50% entrega).",quando:Date.now()});logAtiv("gabriela-martins","orcamento",`Gabriela gerou orçamento de ${BRL(l.valor)} para ${l.nome}.`);save();toast("Orçamento aplicado ao lead");go("leads");leadAberto=id;render()}
+ else if(a==="salvar-config"){DB.config.reuniaoManha=$("#cfgManha").value||"09:00";DB.config.reuniaoFim=$("#cfgFim").value||"21:00";save();toast("Horários salvos")}
+ else if(a==="salvar-precos"){SERVICOS.forEach(s=>DB.config.precos[s[0]]=Number($("#preco_"+s[0]).value||0));save();toast("Preços salvos");render()}
+ else if(a==="exportar"){const blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const link=document.createElement("a");link.href=u;link.download="crm-estudio-rick-digital-backup.json";link.click();URL.revokeObjectURL(u);toast("Backup exportado")}
+ else if(a==="limpar-exemplos"){if(confirm("Remover todos os registros de exemplo? Seus dados reais ficam.")){const ids=new Set(DB.leads.filter(l=>l.exemplo).map(l=>l.id));DB.leads=DB.leads.filter(l=>!l.exemplo);DB.projetos=DB.projetos.filter(p=>!p.exemplo);DB.financeiro=DB.financeiro.filter(f=>!f.exemplo);DB.tarefas=DB.tarefas.filter(t=>!t.exemplo);DB.ordens=DB.ordens.filter(o=>!o.exemplo);DB.interacoes=DB.interacoes.filter(i=>!ids.has(i.leadId));save();render();toast("Exemplos removidos")}}
+ else if(a==="restaurar-exemplos"){if(confirm("Restaurar os dados de exemplo? Isso substitui os dados atuais deste navegador.")){DB=seed();save();runRules();render();toast("Exemplos restaurados")}}
+ else if(a==="apagar-tudo"){if(confirm("Apagar TODOS os dados deste navegador? Não há volta sem backup.")){DB=seed();DB.leads=[];DB.projetos=[];DB.tarefas=[];DB.financeiro=[];DB.ordens=[];DB.interacoes=[];DB.atividades=[];DB.reunioes=[];save();render();toast("Tudo apagado. Comece criando um lead.")}}
+});
+function copiar(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast("Copiado! Cole no WhatsApp."),()=>copiarFallback(txt))}else copiarFallback(txt)}
+function copiarFallback(txt){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copiado! Cole no WhatsApp.")}catch(e){toast("Não foi possível copiar automaticamente")}ta.remove()}
+document.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f).entries());const id=f.dataset.id;
+ if(f.id==="fLead"){
+  if(id){const l=DB.leads.find(x=>x.id===id);Object.assign(l,{nome:d.nome,telefone:d.telefone,email:d.email,categoria:d.categoria,cidade:d.cidade,origem:d.origem,temSite:d.temSite==="1",interesse:d.interesse,valor:Number(d.valor||0),responsavel:d.responsavel,obs:d.obs,proximoRetorno:d.proximoRetorno});const etapaAntiga=l.etapa;if(d.etapa!==etapaAntiga){l.etapa=d.etapa;logAtiv(d.responsavel,"lead_movido",`${nomeUser(d.responsavel)} moveu ${l.nome} de ${etapaAntiga} para ${d.etapa}.`)}else logAtiv(d.responsavel,"lead",`${nomeUser(d.responsavel)} atualizou a ficha de ${l.nome}.`);save();fecharModal();leadAberto=id;render();if(d.etapa==="Cliente"&&etapaAntiga!=="Cliente"&&!DB.projetos.some(p=>p.leadId===id)&&confirm(l.nome+" virou Cliente! Criar projeto 50/50 agora?")){const p={id:uid("pj"),leadId:id,nome:(l.interesse||"Projeto")+" — "+l.nome,tipo:l.interesse||"Site Institucional",valorTotal:Number(l.valor||0),status:"Em Andamento",prazo:addDias(hojeISO(),15),criadoEm:hojeISO(),responsavel:"otavio-nascimento",descricao:"Projeto criado ao fechar o lead."};DB.projetos.unshift(p);gerarFinanceiroProjeto(p);save();render()}}
+  else{const l={id:uid("ld"),nome:d.nome,telefone:d.telefone,email:d.email,origem:d.origem,categoria:d.categoria,cidade:d.cidade,temSite:d.temSite==="1",etapa:d.etapa,interesse:d.interesse,valor:Number(d.valor||0),responsavel:d.responsavel,obs:d.obs,criadoEm:hojeISO(),ultimoContato:hojeISO(),proximoRetorno:d.proximoRetorno};DB.leads.unshift(l);logAtiv(d.responsavel,"lead",`${nomeUser(d.responsavel)} cadastrou o lead ${l.nome} (${l.etapa}).`);save();fecharModal();leadAberto=l.id;view="leads";render();toast("Lead criado")}
+ }
+ else if(f.id==="fProjeto"){
+  const antes=id?DB.projetos.find(p=>p.id===id):null;const totalAntigo=antes?Number(antes.valorTotal):null;
+  const p=antes||{id:uid("pj"),criadoEm:hojeISO()};Object.assign(p,{nome:d.nome,leadId:d.leadId,tipo:d.tipo,valorTotal:Number(d.valorTotal||0),status:d.status,prazo:d.prazo,responsavel:d.responsavel,descricao:d.descricao});
+  if(!antes)DB.projetos.unshift(p);
+  if(!antes||totalAntigo!==p.valorTotal){const recebidos=DB.financeiro.filter(x=>x.projetoId===p.id&&x.status==="Recebido");gerarFinanceiroProjeto(p);recebidos.forEach(r=>{const alvo=DB.financeiro.find(x=>x.projetoId===p.id&&x.descricao.startsWith(r.descricao.slice(0,9)));if(alvo){alvo.status="Recebido";alvo.pagamento=r.pagamento}})}
+  logAtiv(p.responsavel,"projeto",`${nomeUser(p.responsavel)} ${antes?"atualizou":"criou"} o projeto ${p.nome} (${BRL(p.valorTotal)}).`);save();fecharModal();render();toast("Projeto salvo");
+ }
+ else if(f.id==="fTarefa"){
+  if(id){const t=DB.tarefas.find(x=>x.id===id);Object.assign(t,{titulo:d.titulo,descricao:d.descricao,responsavel:d.responsavel,prioridade:d.prioridade,status:d.status,prazo:d.prazo});logAtiv(d.responsavel,"tarefa",`${nomeUser(d.responsavel)} atualizou a tarefa "${t.titulo}".`)}
+  else{const t={id:uid("tf"),titulo:d.titulo,descricao:d.descricao,responsavel:d.responsavel,prioridade:d.prioridade,status:d.status,prazo:d.prazo};DB.tarefas.unshift(t);logAtiv(d.responsavel,"tarefa",`${nomeUser(d.responsavel)} recebeu a tarefa "${t.titulo}".`)}
+  save();fecharModal();render();toast("Tarefa salva");
+ }
+ else if(f.id==="fFinanceiro"){
+  if(id){const x=DB.financeiro.find(v=>v.id===id);Object.assign(x,{descricao:d.descricao,valor:Number(d.valor||0),tipo:d.tipo,status:d.status,vencimento:d.vencimento,metodo:d.metodo,projetoId:d.projetoId})}
+  else DB.financeiro.unshift({id:uid("fn"),descricao:d.descricao,valor:Number(d.valor||0),tipo:d.tipo,status:d.status,vencimento:d.vencimento,metodo:d.metodo,projetoId:d.projetoId,pagamento:d.status==="Pendente"?"":hojeISO()});
+  logAtiv("thiago-costa","financeiro",`Thiago registrou lançamento: ${d.descricao} (${BRL(d.valor)}).`);save();fecharModal();render();toast("Lançamento salvo");
+ }
+ else if(f.id==="fOrdem"){
+  if(id){const o=DB.ordens.find(x=>x.id===id);Object.assign(o,{de:d.de,para:d.para,titulo:d.titulo,descricao:d.descricao,prioridade:d.prioridade,prazo:d.prazo,status:d.status});logAtiv(d.de,"ordem_dada",`${nomeUser(d.de)} atualizou a ordem para ${nomeUser(d.para)}: ${d.titulo}`)}
+  else novaOrdem(d.de,d.para,d.titulo,d.descricao,d.prioridade,d.prazo);
+  save();fecharModal();render();toast("Ordem salva");
+ }
+ else if(f.id==="formInteracao"){
+  const leadId=f.dataset.lead;const l=DB.leads.find(x=>x.id===leadId);
+  DB.interacoes.unshift({id:uid("in"),leadId,usuario:l.responsavel||"camila-oliveira",canal:d.canal,tipo:d.tipo,mensagem:d.mensagem,quando:Date.now()});
+  l.ultimoContato=hojeISO();if(d.retorno)l.proximoRetorno=d.retorno;
+  logAtiv(l.responsavel||"camila-oliveira","interacao",`${nomeUser(l.responsavel||"camila-oliveira")} registrou contato com ${l.nome} (${d.canal}).`);save();render();toast("Interação registrada");
+ }
+ runRules();
+});
+document.addEventListener("input",e=>{
+ const fl=e.target.closest("[data-filtro]");if(fl){filtroLead[fl.dataset.filtro]=fl.value;const pos=fl.selectionStart;render();const n=document.querySelector(`[data-filtro="${fl.dataset.filtro}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
+ if(e.target.id==="orcServico"){orc.servico=e.target.value;render()}
+ if(e.target.id==="orcLead"){orc.leadId=e.target.value;render()}
+ if(e.target.id==="orcSeo"){orc.seo=e.target.checked;render()}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="importFile"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const novo=JSON.parse(r.result);if(!novo||!Array.isArray(novo.leads))throw new Error("formato");DB=novo;save();runRules();render();toast("Backup importado com sucesso")}catch(x){alert("Arquivo inválido. Importe um JSON exportado por este CRM.")}};r.readAsText(e.target.files[0])}
+});
+$("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")fecharModal()});
+/* Drag & drop do funil */
+let dragId=null;
+document.addEventListener("dragstart",e=>{const c=e.target.closest("[data-lead]");if(c)dragId=c.dataset.lead});
+document.addEventListener("dragover",e=>{const col=e.target.closest(".col");if(col){e.preventDefault();document.querySelectorAll(".col").forEach(x=>x.classList.remove("dragover"));col.classList.add("dragover")}});
+document.addEventListener("drop",e=>{const col=e.target.closest(".col");if(col&&dragId){e.preventDefault();moverLead(dragId,col.dataset.etapa);dragId=null}});
+/* ============ INÍCIO ============ */
+load();runRules();render();
+setInterval(()=>{const r=$("#relogio");if(r){const p=spParts();r.textContent=p.hour+":"+p.minute+":"+p.second}},1000);
+setInterval(()=>{runRules();if(view==="plantao"||view==="painel"||view==="ordens")render();else renderMenu()},10000);
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
