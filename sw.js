@@ -1,5 +1,5 @@
 /* CRM Estúdio Rick Digital — service worker (offline após a primeira visita) */
-const CACHE = "erd-crm-v1";
+const CACHE = "erd-crm-v2";
 const ARQUIVOS = ["./", "./index.html", "./agentes-data.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

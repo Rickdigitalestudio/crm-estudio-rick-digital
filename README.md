@@ -6,8 +6,10 @@ criado por **Rick Lima**.
 🔗 **Acesse:** https://rickdigitalestudio.github.io/crm-estudio-rick-digital/
 
 > ⚠️ **Versão pública de demonstração:** seus dados ficam **só neste navegador**
-> (localStorage). Nada é enviado para servidor. Os leads exibidos são exemplos
-> fictícios. A operação real do Estúdio roda na versão privada.
+> (localStorage). Nada é enviado para servidor. Os leads de exemplo são
+> fictícios; o lote de teste do Gerador de Leads usa dados públicos de
+> empresas (listagens do Google Maps). A operação real do Estúdio roda na
+> versão privada.
 
 ## O que tem dentro
 
@@ -23,6 +25,14 @@ criado por **Rick Lima**.
 - **Reuniões** — chame uma reunião a qualquer hora ou receba o resultado do dia
   na reunião de fim de dia, com ata automática
 - **Relatórios** — conversão do funil, receita e desempenho da equipe
+- **Gerador de Leads** — catálogo de 20 nichos em 3 níveis (barbearias,
+  oficinas, clínicas, advogados…), pedido de busca por nicho e cidade,
+  importação dos resultados das buscas reais (executadas pelo Muse no
+  Google Maps) e fila de abordagem no WhatsApp com score por lead
+  (sem site +40, só Instagram +30, WhatsApp +25, nota ≥ 3.5 +15),
+  teto diário de abordagens, sequência de retornos 48h/7d, boas-vindas
+  para quem responde e opt-out com bloqueio. Nenhum envio acontece sem o
+  Rick clicar e aprovar
 
 ## Contatos do Estúdio
 
